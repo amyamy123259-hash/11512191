@@ -1,0 +1,2858 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="sticker">
+  <title>Niyaru' 單字大冒險｜南勢阿美語自學與小組共學網站</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Sticker palette) */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      /* Ink */
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      /* Rules */
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      /* Accents */
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --primary-soft: #fde8f4;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --secondary-soft: #efe8f8;
+      --tertiary: #0096cc;
+      --tertiary-soft: #dff5fc;
+      --error: #c53030;
+      --error-soft: #fde8e8;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #15803d;
+      --positive-soft: #dcfce7;
+      --warning: #b45309;
+      --warning-soft: #fef3c7;
+
+      /* Focus ring */
+      --focus: #c2207f;
+
+      /* Data series */
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* Illustration tokens */
+      --illu-sun: #f59e0b;
+      --illu-sun-light: #fef08a;
+      --illu-leaf: #22c55e;
+      --illu-leaf-dark: #15803d;
+      --illu-wood: #b45309;
+      --illu-wood-light: #fde68a;
+      --illu-coral: #fb7185;
+      --illu-water: #38bdf8;
+      --illu-cream: #fffbeb;
+      --illu-flame: #f97316;
+
+      /* Fonts */
+      --font-headline: 'DM Sans', 'Noto Sans TC', sans-serif;
+      --font-body: 'DM Sans', 'Noto Sans TC', sans-serif;
+      --font-label: 'DM Sans', 'Noto Sans TC', sans-serif;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.15rem, 1.3rem + 3.4vw, 3.6rem);
+      --headline-size: clamp(1.55rem, 1.15rem + 1.6vw, 2.25rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.4rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.1rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.85rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Shape */
+      --rounded: 1rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.18);
+      --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.3);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.18);
+      --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.18);
+      --shadow-positive: 0 4px 16px rgb(21 128 61 / 0.18);
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Layout shell */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .display {
+      font-weight: 900;
+      font-size: var(--display-size);
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+    }
+    .display em, .section-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+    .section-title {
+      font-weight: 800;
+      font-size: var(--headline-size);
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+    }
+    .subhead {
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.3;
+    }
+    .prose {
+      max-width: 65ch;
+      margin: 0;
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+      background-color: var(--secondary-soft);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    /* Hero panel */
+    .hero-panel {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .hero-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+
+    /* Status & Navigation Strip */
+    .status-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      background-color: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background-color: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-weight: 700;
+      font-size: var(--label-size);
+      box-shadow: var(--shadow-sky);
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-pill strong {
+      color: var(--primary);
+      font-size: 1rem;
+    }
+    .progress-track {
+      flex: 1 1 220px;
+      min-width: 180px;
+      height: 14px;
+      background-color: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Quick Jump Nav */
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      box-shadow: var(--shadow-grape);
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .nav-link:hover {
+      transform: var(--pop-scale);
+      background-color: var(--primary-soft);
+      color: var(--primary);
+    }
+    .nav-link:active { transform: scale(0.97); }
+
+    /* Cards & Grids */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .card:nth-child(3n+2) { box-shadow: var(--shadow-sky); }
+    .card:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+    .card.interactive:hover { transform: var(--lift); }
+
+    .card-wrapper { container-type: inline-size; }
+    @container (min-width: 440px) {
+      .card-split {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+        gap: var(--space-md);
+        align-items: center;
+      }
+    }
+    @container (max-width: 439px) {
+      .card-split {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-md);
+      }
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      min-width: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border: none;
+      border-radius: var(--rounded-full);
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) { transform: var(--pop-scale); }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover:not(:disabled) { box-shadow: var(--shadow-pink-deep); }
+    .btn-secondary {
+      background-color: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .btn-soft {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      box-shadow: none;
+    }
+    .btn-soft:hover:not(:disabled) { background-color: var(--surface-container-high); }
+    .btn-positive {
+      background-color: var(--positive);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-positive);
+    }
+    .btn-outline {
+      background-color: var(--surface-container-low);
+      color: var(--primary);
+      box-shadow: inset 0 0 0 2px var(--primary);
+    }
+
+    /* Badges & Tags */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-weight: 700;
+      font-size: var(--label-size);
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      color: var(--secondary);
+      box-shadow: inset 0 0 0 2px var(--secondary);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-weight: 700;
+      font-size: var(--label-size);
+    }
+    .tag.done {
+      background-color: var(--positive-soft);
+      color: var(--positive);
+      box-shadow: inset 0 0 0 2px var(--positive);
+    }
+
+    /* Form Controls */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--on-surface);
+    }
+    .input-pill, .select-pill {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      background-color: var(--surface-container);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded-full);
+      color: var(--on-surface);
+      font-weight: 500;
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .select-pill { padding-right: 2.5rem; }
+    .input-pill:focus, .select-pill:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    /* Section Header */
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+    .section-head-copy {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    /* Adventure Map Trail */
+    .map-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .map-node {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-pink);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      position: relative;
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .map-node:nth-child(2n) { box-shadow: var(--shadow-sky); }
+    .map-node:nth-child(3n) { box-shadow: var(--shadow-grape); }
+    .map-node:hover { transform: var(--lift); }
+    .map-step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: var(--rounded-full);
+      background-color: var(--primary);
+      color: var(--on-primary);
+      font-weight: 900;
+      font-size: 1.1rem;
+    }
+    .map-node:nth-child(2n) .map-step-num { background-color: var(--secondary); }
+
+    /* Dialogue Panel */
+    .dialogue-box {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .dialogue-line {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+      background-color: var(--surface-container);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-bounce);
+    }
+    .dialogue-line.is-speaking {
+      background-color: var(--primary-soft);
+      transform: scale(1.01);
+    }
+    .speaker-pill {
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background-color: var(--secondary);
+      color: var(--on-secondary);
+      font-weight: 700;
+      font-size: var(--label-size);
+      white-space: nowrap;
+    }
+    .speaker-pill.alt {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .amis-sentence {
+      font-weight: 800;
+      font-size: 1.08rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .zh-sentence {
+      color: var(--on-surface-variant);
+      font-size: 0.95rem;
+      margin: 0;
+    }
+    .culture-callout {
+      background-color: var(--tertiary-soft);
+      color: var(--on-surface);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      display: flex;
+      gap: var(--space-md);
+      align-items: flex-start;
+    }
+
+    /* Vocab Card */
+    .vocab-card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .vocab-card:nth-child(3n+2) { box-shadow: var(--shadow-sky); }
+    .vocab-card:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+    .vocab-card:hover { transform: var(--lift); }
+    .vocab-card.learned {
+      box-shadow: var(--shadow-positive);
+    }
+    .vocab-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .vocab-art {
+      width: 84px;
+      height: 84px;
+      border-radius: var(--rounded);
+      background-color: var(--surface-container);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .vocab-word {
+      font-weight: 900;
+      font-size: 1.5rem;
+      letter-spacing: -0.02em;
+      color: var(--primary);
+      line-height: 1.15;
+    }
+    .vocab-meaning {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--on-surface);
+    }
+    .syllable-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+    .syllable-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 10px;
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.85rem;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-bounce);
+    }
+    .syllable-chip.lit {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      transform: scale(1.1);
+    }
+    .vocab-example {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      background-color: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      margin: 0;
+    }
+    .vocab-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: auto;
+      padding-top: var(--space-xs);
+    }
+
+    /* Group Mission Box */
+    .mission-box {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .choice-btn {
+      min-height: 52px;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .choice-btn:hover {
+      transform: var(--pop-scale);
+      border-color: var(--primary);
+      background-color: var(--primary-soft);
+    }
+    .choice-btn.selected {
+      border-color: var(--primary);
+      background-color: var(--primary-soft);
+      color: var(--primary);
+    }
+    .choice-btn.correct {
+      border-color: var(--positive);
+      background-color: var(--positive-soft);
+      color: var(--positive);
+    }
+    .choice-btn.wrong {
+      border-color: var(--error);
+      background-color: var(--error-soft);
+      color: var(--error);
+    }
+
+    /* Feedback & Hint Banners */
+    .feedback-banner {
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      display: none;
+    }
+    .feedback-banner.show { display: block; }
+    .feedback-banner.ok {
+      background-color: var(--positive-soft);
+      color: var(--positive);
+    }
+    .feedback-banner.err {
+      background-color: var(--error-soft);
+      color: var(--error);
+    }
+    .feedback-banner.hint {
+      background-color: var(--warning-soft);
+      color: var(--warning);
+    }
+
+    /* Drag & Drop / Tap-to-Assign Basket Game */
+    .drag-pool {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      min-height: 76px;
+    }
+    .drag-token {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      border: 2px solid var(--secondary);
+      cursor: grab;
+      user-select: none;
+      box-shadow: var(--shadow-grape);
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-micro) var(--ease-out);
+    }
+    .drag-token:hover { transform: var(--pop-scale); }
+    .drag-token.active-pick {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .drag-token.is-correct {
+      background-color: var(--positive-soft);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+    .drag-token.is-wrong {
+      background-color: var(--error-soft);
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .baskets-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .basket-zone {
+      background-color: var(--surface-container);
+      border: 2px dashed var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 150px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .basket-zone.drag-over, .basket-zone:hover {
+      background-color: var(--primary-soft);
+      border-color: var(--primary);
+    }
+    .basket-title {
+      font-weight: 800;
+      color: var(--secondary);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .basket-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Listen & Sequence Quiz */
+    .seq-slots {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .seq-slot {
+      background-color: var(--surface-container);
+      border: 2px dashed var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 92px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      text-align: center;
+    }
+
+    /* Audio Visualizer Bars */
+    .wave-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 4px;
+      height: 24px;
+    }
+    .wave-bar {
+      width: 5px;
+      height: 8px;
+      border-radius: var(--rounded-full);
+      background-color: var(--tertiary);
+      transition: height 140ms var(--ease-out);
+    }
+    .wave-bars.active .wave-bar:nth-child(1) { height: 22px; }
+    .wave-bars.active .wave-bar:nth-child(2) { height: 14px; }
+    .wave-bars.active .wave-bar:nth-child(3) { height: 24px; }
+    .wave-bars.active .wave-bar:nth-child(4) { height: 12px; }
+    .wave-bars.active .wave-bar:nth-child(5) { height: 19px; }
+
+    /* Rubric Stars */
+    .star-row {
+      display: flex;
+      gap: var(--space-xs);
+    }
+    .star-btn {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background-color: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-short) var(--ease-out);
+    }
+    .star-btn.lit {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Certificate Card */
+    .certificate-card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink-deep);
+      padding: var(--space-2xl) var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+      border: 4px solid var(--primary-container);
+    }
+    .cert-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .cert-tile {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      text-align: center;
+    }
+    .cert-tile-num {
+      font-weight: 900;
+      font-size: 1.85rem;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+
+    /* Table */
+    .vo-table-wrap {
+      overflow-x: auto;
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-md);
+    }
+    .vo-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+    }
+    .vo-table th {
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .vo-table td {
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.95rem;
+    }
+    .vo-table tr:nth-child(even) td {
+      background-color: var(--surface-container);
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg) var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 820px) {
+      .hero-top {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .dialogue-line {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .seq-slots {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .hero-panel, .dialogue-box, .mission-box, .certificate-card {
+        padding: var(--space-lg);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- 1. 首頁與導覽地圖 -->
+    <header class="hero-panel" id="sec-map">
+      <div class="hero-top">
+        <div class="hero-copy">
+          <span class="kicker"><i data-lucide="compass" aria-hidden="true"></i> 國小中年級｜80 分鐘｜3–4 人小組共學</span>
+          <h1 class="display"><em>Niyaru'</em> 單字大冒險</h1>
+          <p class="prose">歡迎來到南勢阿美語部落探索旅程！本網站以 <strong>80 分鐘課程節奏</strong> 設計，請與 3–4 位組員圍坐一起，透過「聽音點讀、課文對話、圖文分類、廣播實作」四道關卡，一起學會 <strong>24 個南勢阿美語核心單字</strong>，把尊崇長輩、順應自然與分享祝福的部落智慧帶回家。</p>
+          <div class="nav-pills" role="navigation" aria-label="關卡快速導覽">
+            <a class="nav-link" href="#sec-unit1"><i data-lucide="sunrise" aria-hidden="true"></i> 單元一｜起居 (15分)</a>
+            <a class="nav-link" href="#sec-unit2"><i data-lucide="cloud-sun" aria-hidden="true"></i> 單元二｜生態 (15分)</a>
+            <a class="nav-link" href="#sec-unit3"><i data-lucide="waves" aria-hidden="true"></i> 單元三｜休閒 (15分)</a>
+            <a class="nav-link" href="#sec-unit4"><i data-lucide="gift" aria-hidden="true"></i> 單元四｜分享 (10分)</a>
+            <a class="nav-link" href="#sec-quiz"><i data-lucide="gamepad-2" aria-hidden="true"></i> 互動測驗 (15分)</a>
+            <a class="nav-link" href="#sec-final"><i data-lucide="mic" aria-hidden="true"></i> 廣播挑戰與證明 (10分)</a>
+          </div>
+        </div>
+        <div class="card" aria-label="部落冒險視覺導覽">
+          <svg viewBox="0 0 320 220" width="100%" aria-hidden="true">
+            <rect x="10" y="10" width="300" height="200" rx="24" fill="var(--surface-container)"/>
+            <!-- Sun -->
+            <circle cx="255" cy="58" r="24" fill="var(--illu-sun)"/>
+            <circle cx="255" cy="58" r="32" fill="none" stroke="var(--illu-sun)" stroke-width="3" stroke-dasharray="6 6"/>
+            <!-- Mountains -->
+            <path d="M18 165 L95 82 L165 165 Z" fill="var(--secondary)" opacity="0.28"/>
+            <path d="M115 165 L195 72 L285 165 Z" fill="var(--primary)" opacity="0.22"/>
+            <!-- River -->
+            <path d="M18 175 Q90 155 160 175 T302 175 L302 200 L18 200 Z" fill="var(--tertiary)" opacity="0.35"/>
+            <!-- Village luma' -->
+            <polygon points="75,130 115,96 155,130" fill="var(--primary)"/>
+            <rect x="85" y="130" width="60" height="36" rx="6" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="3"/>
+            <rect x="107" y="142" width="16" height="24" rx="4" fill="var(--secondary)"/>
+            <!-- Tree kilang -->
+            <rect x="215" y="132" width="10" height="34" rx="4" fill="var(--illu-wood)"/>
+            <circle cx="220" cy="118" r="22" fill="var(--illu-leaf)"/>
+            <!-- Trail dots -->
+            <circle cx="52" cy="182" r="7" fill="var(--primary)"/>
+            <circle cx="122" cy="186" r="7" fill="var(--secondary)"/>
+            <circle cx="196" cy="182" r="7" fill="var(--tertiary)"/>
+            <circle cx="268" cy="186" r="9" fill="var(--illu-sun)"/>
+          </svg>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+            <span class="badge"><i data-lucide="users" aria-hidden="true"></i> 3–4 人小隊冒險</span>
+            <span class="tag"><i data-lucide="clock" aria-hidden="true"></i> 總時數 80 分鐘</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Adventure Progress Strip -->
+      <div class="status-strip" aria-live="polite">
+        <div class="stat-pill"><i data-lucide="book-open-check" aria-hidden="true"></i> 已學會單字：<strong id="stat-learned">0</strong> / 24</div>
+        <div class="stat-pill"><i data-lucide="flag" aria-hidden="true"></i> 單元任務：<strong id="stat-units">0</strong> / 4</div>
+        <div class="stat-pill"><i data-lucide="sparkles" aria-hidden="true"></i> 互動積分：<strong id="stat-score">0</strong> 分</div>
+        <div class="progress-track" role="progressbar" aria-label="冒險總進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="total-progress-bar">
+          <div class="progress-fill" id="total-progress-fill"></div>
+        </div>
+      </div>
+
+      <!-- 小組設定區 -->
+      <div class="card" style="box-shadow: var(--shadow-grape);">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+          <h2 class="subhead"><i data-lucide="users" aria-hidden="true"></i> 小組報到站（填寫後會自動存檔，製作最後學習證明）</h2>
+          <span class="badge" id="save-status-badge">已就緒</span>
+        </div>
+        <div class="form-row">
+          <div class="field-group">
+            <label class="field-label" for="input-team-name">小隊名稱（例：花蓮海浪隊）</label>
+            <input class="input-pill" id="input-team-name" type="text" placeholder="請輸入小隊名稱" oninput="saveTeamInfo()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="input-member-1">發音領讀員（組員 1）</label>
+            <input class="input-pill" id="input-member-1" type="text" placeholder="組員姓名" oninput="saveTeamInfo()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="input-member-2">任務紀錄員（組員 2）</label>
+            <input class="input-pill" id="input-member-2" type="text" placeholder="組員姓名" oninput="saveTeamInfo()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="input-member-3">文化觀察與廣播員（組員 3–4）</label>
+            <input class="input-pill" id="input-member-3" type="text" placeholder="組員姓名（可逗號分隔）" oninput="saveTeamInfo()">
+          </div>
+        </div>
+      </div>
+
+      <!-- 學習目標（認知、技能、情意）與 RWD 操作說明 -->
+      <div class="card-grid">
+        <article class="card">
+          <span class="kicker">學習目標｜認知</span>
+          <h3 class="subhead">認識元音與聲母單字</h3>
+          <p class="prose">辨識南勢阿美語元音（a, e, i, u）與聲母（h, k, l, m）拼寫符號，掌握 24 個部落起居、氣候生態、休閒活動與分享祝福核心詞彙。</p>
+        </article>
+        <article class="card">
+          <span class="kicker">學習目標｜技能</span>
+          <h3 class="subhead">聽音辨識與語音標籤</h3>
+          <p class="prose">透過音節節奏練習朗讀課文對話，完成聽音辨圖、分類拖曳、音序排列測驗，並能小組合作編寫部落 NPC 廣播語音標籤（VO）。</p>
+        </article>
+        <article class="card">
+          <span class="kicker">學習目標｜情意</span>
+          <h3 class="subhead">體會部落文化與倫理</h3>
+          <p class="prose">感受南勢阿美族探望長輩（<em>milisu' tu matu'asay</em>）、順應自然節氣捕魚，以及與親友熱情分享（<em>sapasasisi</em>）的生活智慧。</p>
+        </article>
+      </div>
+
+      <!-- RWD 響應式操作說明 -->
+      <div class="card" style="box-shadow: var(--shadow-sky);">
+        <h2 class="subhead"><i data-lucide="smartphone" aria-hidden="true"></i> 跨裝置操作說明（支援手機、平板、電腦）</h2>
+        <div class="card-grid">
+          <div>
+            <strong>手機單人預習與複習</strong>
+            <p class="prose">單欄垂直滑動瀏覽，所有按鈕皆大於 44px 好點擊。分類籃測驗改用「先點選詞卡，再點目標籃子」即可輕鬆完成！</p>
+          </div>
+          <div>
+            <strong>平板 3–4 人小組圍坐共學</strong>
+            <p class="prose">平放桌面由小隊輪流點擊「聽音」跟讀音節，一起討論情境題答案後再點開提示與回饋。</p>
+          </div>
+          <div>
+            <strong>電腦寬螢幕互動實作</strong>
+            <p class="prose">自動展開多欄卡片，滑鼠可直接拖曳詞卡放進分類籃或排序槽，並支援匯出小隊學習證明檔。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4個單元關卡地圖 -->
+      <div>
+        <div class="section-head" style="margin-bottom: var(--space-md);">
+          <div class="section-head-copy">
+            <span class="kicker">80 分鐘冒險路線圖</span>
+            <h2 class="section-title">部落 4 大學習關卡地圖</h2>
+          </div>
+        </div>
+        <div class="map-grid">
+          <div class="map-node">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="map-step-num">1</span>
+              <span class="tag" id="map-badge-u1">未完成｜15 分鐘</span>
+            </div>
+            <div>
+              <h3 class="subhead">單元一：元音與部落起居</h3>
+              <p class="prose">apalu、hemay、ising、ukak、ungay、vaki（6 個單字）</p>
+            </div>
+            <a class="btn btn-primary" href="#sec-unit1">前往單元一 <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+          </div>
+          <div class="map-node">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="map-step-num">2</span>
+              <span class="tag" id="map-badge-u2">未完成｜15 分鐘</span>
+            </div>
+            <div>
+              <h3 class="subhead">單元二：氣候與河川生態</h3>
+              <p class="prose">cidalan、valiyusan、tavukud、vuvu'、salil、'urang、tuda（7 個單字）</p>
+            </div>
+            <a class="btn btn-secondary" href="#sec-unit2">前往單元二 <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+          </div>
+          <div class="map-node">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="map-step-num">3</span>
+              <span class="tag" id="map-badge-u3">未完成｜15 分鐘</span>
+            </div>
+            <div>
+              <h3 class="subhead">單元三：聲母與休閒生活</h3>
+              <p class="prose">kilang、liyal、lamal、mata、luma'、midanguy、misasing、pacemut（8 個單字）</p>
+            </div>
+            <a class="btn btn-primary" href="#sec-unit3">前往單元三 <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+          </div>
+          <div class="map-node">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="map-step-num">4</span>
+              <span class="tag" id="map-badge-u4">未完成｜10 分鐘</span>
+            </div>
+            <div>
+              <h3 class="subhead">單元四：部落倫理與分享</h3>
+              <p class="prose">turun、nipa'ini、salipahak，以及綜合測驗與部落廣播挑戰！</p>
+            </div>
+            <a class="btn btn-secondary" href="#sec-unit4">前往單元四 <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. 單元一：元音單字與部落起居 -->
+    <section class="section-block reveal" id="sec-unit1" aria-labelledby="u1-title">
+      <div class="section-head">
+        <div class="section-head-copy">
+          <span class="kicker">關卡一｜建議 15 分鐘｜元音 a, e, i, u</span>
+          <h2 class="section-title" id="u1-title">單元一：<em>元音單字</em>與部落起居</h2>
+        </div>
+        <span class="badge" id="u1-progress-badge">0 / 6 單字已讀</span>
+      </div>
+
+      <!-- 課文情境解說 -->
+      <div class="dialogue-box">
+        <h3 class="subhead"><i data-lucide="message-circle" aria-hidden="true"></i> 課文情境解說：《Maratar 早安》部落巧遇</h3>
+        <p class="prose">清晨走在部落（<em>Niyaru'</em>）的路上，Panay 遇見正要出門的 Vutul。在南勢阿美族的部落裡，遇見族人一定要熱情打招呼、關心長輩，這就是部落最溫暖的人情味！</p>
+        <div class="dialogue-line" id="dlg-u1-1">
+          <span class="speaker-pill alt">Panay</span>
+          <div>
+            <p class="amis-sentence">Vaw! U ratar a talacuwa kisu?</p>
+            <p class="zh-sentence">早安，你要去哪裡？</p>
+          </div>
+          <button class="btn btn-soft" type="button" onclick="playPhrase('Vaw U ra-tar a ta-la-cu-wa ki-su', 'dlg-u1-1', '早安，你要去哪裡？')"><i data-lucide="volume-2" aria-hidden="true"></i> 聽音</button>
+        </div>
+        <div class="dialogue-line" id="dlg-u1-2">
+          <span class="speaker-pill">Vutul</span>
+          <div>
+            <p class="amis-sentence">A milisu' kaku tu matu'asay.</p>
+            <p class="zh-sentence">我要去探望長輩。</p>
+          </div>
+          <button class="btn btn-soft" type="button" onclick="playPhrase('A mi-li-su ka-ku tu ma-tu-a-say', 'dlg-u1-2', '我要去探望長輩。')"><i data-lucide="volume-2" aria-hidden="true"></i> 聽音</button>
+        </div>
+        <div class="dialogue-line" id="dlg-u1-3">
+          <span class="speaker-pill alt">Panay</span>
+          <div>
+            <p class="amis-sentence">Kapah tu haw ca vaki? Anu saan katayni hen i luma'?</p>
+            <p class="zh-sentence">阿公他們都好嗎？既然這樣，來家裡坐坐吧！</p>
+          </div>
+          <button class="btn btn-soft" type="button" onclick="playPhrase('Ka-pah tu haw ca va-ki A-nu sa-an ka-tay-ni hen i lu-ma', 'dlg-u1-3', '阿公他們都好嗎？來家裡坐坐吧！')"><i data-lucide="volume-2" aria-hidden="true"></i> 聽音</button>
+        </div>
+        <div class="culture-callout">
+          <i data-lucide="heart-handshake" aria-hidden="true" style="flex-shrink:0; color:var(--primary);"></i>
+          <div>
+            <strong>部落文化小筆記：</strong>「<em>Milisu' tu matu'asay</em>（探望長輩）」展現了尊崇長輩的傳統倫理；而「<em>Katayni hen i luma'</em>（來家裡坐坐）」則表現阿美族鄰里間熱情好客的精神！
+          </div>
+        </div>
+      </div>
+
+      <!-- 單字卡片區 -->
+      <div class="vocab-grid" id="vocab-grid-u1"></div>
+
+      <!-- 小組學生任務 -->
+      <div class="mission-box">
+        <span class="kicker">單元一小組任務｜討論與實作</span>
+        <h3 class="subhead">情境題：週末早上小隊一起去探望 <em>vaki</em>（阿公），如果阿公肚子餓了，我們應該端出熱騰騰的什麼主食？又如果阿公生病不舒服，要請哪一位專業人員來看診？</h3>
+        <div class="choice-grid" id="mission-u1-choices">
+          <button class="choice-btn" type="button" onclick="selectMissionChoice(1, 'A', this)">A. 端出 <strong>ukak</strong>（骨頭），請 <strong>ungay</strong>（猴子）來看診</button>
+          <button class="choice-btn" type="button" onclick="selectMissionChoice(1, 'B', this)">B. 端出 <strong>hemay</strong>（飯），請 <strong>ising</strong>（醫生）來看診</button>
+          <button class="choice-btn" type="button" onclick="selectMissionChoice(1, 'C', this)">C. 端出 <strong>apalu</strong>（麵包果），請 <strong>vaki</strong>（阿公）自己看診</button>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm);">
+          <button class="btn btn-soft" type="button" onclick="toggleHint(1)"><i data-lucide="lightbulb" aria-hidden="true"></i> 查看小提示</button>
+          <button class="btn btn-primary" type="button" onclick="checkMission(1)"><i data-lucide="check-circle" aria-hidden="true"></i> 檢查答案與回饋</button>
+        </div>
+        <div class="feedback-banner hint" id="mission-u1-hint">小提示：吃點心吃不飽，課文中 Emuy 說「<em>u hemay ku taenekay</em>（還是吃飯好）」，而照顧身體健康要找開頭是元音 <strong>i</strong> 的 <strong>ising</strong> 喔！</div>
+        <div class="feedback-banner" id="mission-u1-feedback"></div>
+      </div>
+    </section>
+
+    <!-- 3. 單元二：氣候與河川生態單字 -->
+    <section class="section-block reveal" id="sec-unit2" aria-labelledby="u2-title">
+      <div class="section-head">
+        <div class="section-head-copy">
+          <span class="kicker">關卡二｜建議 15 分鐘｜氣候觀察與傳統漁具</span>
+          <h2 class="section-title" id="u2-title">單元二：<em>氣候</em>與河川生態單字</h2>
+        </div>
+        <span class="badge" id="u2-progress-badge">0 / 7 單字已讀</span>
+      </div>
+
+      <div class="dialogue-box">
+        <h3 class="subhead"><i data-lucide="cloud-rain" aria-hidden="true"></i> 課文情境解說：《Mamaan ku remiad anini?》河床生態智慧</h3>
+        <p class="prose">阿美族人非常懂得觀察天氣與河川的變化。當電視報導颱風要來時，溪水變動會讓蝦子和鰻魚現身，族人會帶著傳統手工編織的漁具到河床（<em>tarawadaw</em>）捕魚。</p>
+        <div class="dialogue-line" id="dlg-u2-1">
+          <span class="speaker-pill alt">Mayaw</span>
+          <div>
+            <p class="amis-sentence">Mamaan ku remiad anini? A valiyusan sa ku nikatengilan tu tilivi.</p>
+            <p class="zh-sentence">今天天氣怎麼樣？聽電視轉播說有颱風喔。</p>
+          </div>
+          <button class="btn btn-soft" type="button" onclick="playPhrase('Ma-ma-an ku re-mi-ad a-ni-ni A va-li-yu-san', 'dlg-u2-1', '今天天氣怎麼樣？聽說有颱風喔。')"><i data-lucide="volume-2" aria-hidden="true"></i> 聽音</button>
+        </div>
+        <div class="dialogue-line" id="dlg-u2-2">
+          <span class="speaker-pill">Kulas</span>
+          <div>
+            <p class="amis-sentence">Cidalan. Anu valiyusan, tahekal amin ku 'urang atu tuda.</p>
+            <p class="zh-sentence">現在是晴天。如果有颱風來，有很多蝦子和鰻魚出來。</p>
+          </div>
+          <button class="btn btn-soft" type="button" onclick="playPhrase('Ci-da-lan A-nu va-li-yu-san ta-he-kal a-min ku u-rang a-tu tu-da', 'dlg-u2-2', '晴天。颱風來時有很多蝦子和鰻魚出來。')"><i data-lucide="volume-2" aria-hidden="true"></i> 聽音</button>
+        </div>
+        <div class="dialogue-line" id="dlg-u2-3">
+          <span class="speaker-pill">Kulas</span>
+          <div>
+            <p class="amis-sentence">U tavukud, u vuvu' atu salil, maalatu ku vuting.</p>
+            <p class="zh-sentence">用八卦網、魚簍及堵魚網就可以捕魚了。</p>
+          </div>
+          <button class="btn btn-soft" type="button" onclick="playPhrase('U ta-vu-kud u vu-vu a-tu sa-lil ma-a-la-tu ku vu-ting', 'dlg-u2-3', '用八卦網、魚簍及堵魚網就可以捕魚了。')"><i data-lucide="volume-2" aria-hidden="true"></i> 聽音</button>
+        </div>
+        <div class="culture-callout">
+          <i data-lucide="leaf" aria-hidden="true" style="flex-shrink:0; color:var(--positive);"></i>
+          <div>
+            <strong>生態保育智慧：</strong>阿美族傳統漁具如竹編 <em>vuvu'</em>（魚簍）有特定孔隙，能讓小魚游出、只留下大魚，展現順應自然節氣與河川永續共生的智慧。
+          </div>
+        </div>
+      </div>
+
+      <div class="vocab-grid" id="vocab-grid-u2"></div>
+
+      <div class="mission-box">
+        <span class="kicker">單元二小組任務｜河川漁獵對策</span>
+        <h3 class="subhead">情境題：小隊觀察到今天天氣是 <em>cidalan</em>（晴天），準備要和長輩學習認識傳統竹編「魚簍」以及河川裡的「鰻魚」。請問這兩個詞的南勢阿美語分別是什麼？</h3>
+        <div class="choice-grid" id="mission-u2-choices">
+          <button class="choice-btn" type="button" onclick="selectMissionChoice(2, 'A', this)">A. 魚簍是 <strong>tavukud</strong>，鰻魚是 <strong>'urang</strong></button>
+          <button class="choice-btn" type="button" onclick="selectMissionChoice(2, 'B', this)">B. 魚簍是 <strong>vuvu'</strong>，鰻魚是 <strong>tuda</strong></button>
+          <button class="choice-btn" type="button" onclick="selectMissionChoice(2, 'C', this)">C. 魚簍是 <strong>salil</strong>，鰻魚是 <strong>valiyusan</strong></button>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm);">
+          <button class="btn btn-soft" type="button" onclick="toggleHint(2)"><i data-lucide="lightbulb" aria-hidden="true"></i> 查看小提示</button>
+          <button class="btn btn-primary" type="button" onclick="checkMission(2)"><i data-lucide="check-circle" aria-hidden="true"></i> 檢查答案與回饋</button>
+        </div>
+        <div class="feedback-banner hint" id="mission-u2-hint">小提示：竹編的魚簍有可愛的疊音 <strong>vu-vu'</strong>，而滑溜的鰻魚則是 <strong>tu-da</strong>（<em>'urang</em> 是蝦子喔）！</div>
+        <div class="feedback-banner" id="mission-u2-feedback"></div>
+      </div>
+    </section>
+
+    <!-- 4. 單元三：聲母單字與休閒生活 -->
+    <section class="section-block reveal" id="sec-unit3" aria-labelledby="u3-title">
+      <div class="section-head">
+        <div class="section-head-copy">
+          <span class="kicker">關卡三｜建議 15 分鐘｜聲母 h, k, l, m</span>
+          <h2 class="section-title" id="u3-title">單元三：<em>聲母單字</em>與休閒生活</h2>
+        </div>
+        <span class="badge" id="u3-progress-badge">0 / 8 單字已讀</span>
+      </div>
+
+      <div class="dialogue-box">
+        <h3 class="subhead"><i data-lucide="camera" aria-hidden="true"></i> 課文情境解說：《U maan ku kaulahan a midemak?》海邊興趣交流</h3>
+        <p class="prose">花蓮靠山又靠海，放假時 Sawmah 和 Minulu 相約在海邊（<em>i liyal</em>），聊聊彼此喜歡的運動與休閒活動，也一起複習聲母 <strong>k、l、m</strong> 開頭的生活單字！</p>
+        <div class="dialogue-line" id="dlg-u3-1">
+          <span class="speaker-pill alt">Sawmah</span>
+          <div>
+            <p class="amis-sentence">U maan ku kaulahan nu misu a midemak?</p>
+            <p class="zh-sentence">你的興趣是什麼？</p>
+          </div>
+          <button class="btn btn-soft" type="button" onclick="playPhrase('U ma-an ku ka-u-la-han nu mi-su a mi-de-mak', 'dlg-u3-1', '你的興趣是什麼？')"><i data-lucide="volume-2" aria-hidden="true"></i> 聽音</button>
+        </div>
+        <div class="dialogue-line" id="dlg-u3-2">
+          <span class="speaker-pill">Minulu</span>
+          <div>
+            <p class="amis-sentence">Maulah kaku a midanguy. Sakakapah nu tireng.</p>
+            <p class="zh-sentence">我的興趣是游泳，可以使身體健康。</p>
+          </div>
+          <button class="btn btn-soft" type="button" onclick="playPhrase('Ma-u-lah ka-ku a mi-da-nguy Sa-ka-ka-pah nu ti-reng', 'dlg-u3-2', '我的興趣是游泳，可以使身體健康。')"><i data-lucide="volume-2" aria-hidden="true"></i> 聽音</button>
+        </div>
+        <div class="dialogue-line" id="dlg-u3-3">
+          <span class="speaker-pill alt">Sawmah</span>
+          <div>
+            <p class="amis-sentence">Maulah kaku a misasing. Pihaceng ku ulah a pacemut.</p>
+            <p class="zh-sentence">我喜歡攝影。（Minulu）非常喜歡在海邊釣魚。</p>
+          </div>
+          <button class="btn btn-soft" type="button" onclick="playPhrase('Ma-u-lah ka-ku a mi-sa-sing Pa-ce-mut', 'dlg-u3-3', '我喜歡攝影，非常喜歡釣魚。')"><i data-lucide="volume-2" aria-hidden="true"></i> 聽音</button>
+        </div>
+      </div>
+
+      <div class="vocab-grid" id="vocab-grid-u3"></div>
+
+      <div class="mission-box">
+        <span class="kicker">單元三小組任務｜族語小記者造句</span>
+        <h3 class="subhead">小記者訪談任務：請組員互相用族語問「<em>U maan ku kaulahan nu misu a midemak?</em>」，並選擇一項興趣完成自我介紹句：「<em>Maulah kaku a _______.</em>（我喜歡……）」</h3>
+        <div class="choice-grid" id="mission-u3-choices">
+          <button class="choice-btn" type="button" onclick="selectMissionChoice(3, 'midanguy', this)"><strong>midanguy</strong>（游泳）— 在海邊強健體魄</button>
+          <button class="choice-btn" type="button" onclick="selectMissionChoice(3, 'misasing', this)"><strong>misasing</strong>（攝影）— 用眼睛觀察拍下部落美景</button>
+          <button class="choice-btn" type="button" onclick="selectMissionChoice(3, 'pacemut', this)"><strong>pacemut</strong>（釣魚）— 在海邊耐心等待魚兒上鉤</button>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm);">
+          <button class="btn btn-soft" type="button" onclick="toggleHint(3)"><i data-lucide="lightbulb" aria-hidden="true"></i> 查看小提示</button>
+          <button class="btn btn-primary" type="button" onclick="checkMission(3)"><i data-lucide="check-circle" aria-hidden="true"></i> 檢查句子並聽發音</button>
+        </div>
+        <div class="feedback-banner hint" id="mission-u3-hint">小提示：三個選項都是正確的休閒興趣動詞！選好後點擊「檢查句子並聽發音」，小隊全員一起跟著朗讀完整句子吧！</div>
+        <div class="feedback-banner" id="mission-u3-feedback"></div>
+      </div>
+    </section>
+
+    <!-- 5. 單元四：部落倫理與分享單字 -->
+    <section class="section-block reveal" id="sec-unit4" aria-labelledby="u4-title">
+      <div class="section-head">
+        <div class="section-head-copy">
+          <span class="kicker">關卡四｜建議 10 分鐘｜族語讚美與共享精神</span>
+          <h2 class="section-title" id="u4-title">單元四：<em>部落倫理</em>與分享單字</h2>
+        </div>
+        <span class="badge" id="u4-progress-badge">0 / 3 單字已讀</span>
+      </div>
+
+      <div class="dialogue-box">
+        <h3 class="subhead"><i data-lucide="sparkles" aria-hidden="true"></i> 課文情境解說：從花蓮帶回來的 <em>turun</em> 與生日祝福</h3>
+        <p class="prose">Kilang 放假回部落跟著 <em>vaki atu vayi</em>（阿公和阿嬤）學族語，還從花蓮帶回香Q的麻糬送給朋友 Kacaw；第十課裡 Rara 也準備禮物祝 Tevi 生日快樂，讓整個部落充滿歡笑！</p>
+        <div class="dialogue-line" id="dlg-u4-1">
+          <span class="speaker-pill alt">Kacaw</span>
+          <div>
+            <p class="amis-sentence">Kapah ku suwal isu tu nu Pangcah.</p>
+            <p class="zh-sentence">你的族語說得很好。</p>
+          </div>
+          <button class="btn btn-soft" type="button" onclick="playPhrase('Ka-pah ku su-wal i-su tu nu Pang-cah', 'dlg-u4-1', '你的族語說得很好。')"><i data-lucide="volume-2" aria-hidden="true"></i> 聽音</button>
+        </div>
+        <div class="dialogue-line" id="dlg-u4-2">
+          <span class="speaker-pill">Kilang</span>
+          <div>
+            <p class="amis-sentence">Namaka Navakuwan kaku i nacila ini ku ni kerid tu turun.</p>
+            <p class="zh-sentence">這個麻糬是我昨天從花蓮帶回來的。</p>
+          </div>
+          <button class="btn btn-soft" type="button" onclick="playPhrase('Na-ma-ka Na-va-ku-wan ka-ku i ni ku tu-run', 'dlg-u4-2', '這個麻糬是我從花蓮帶回來的。')"><i data-lucide="volume-2" aria-hidden="true"></i> 聽音</button>
+        </div>
+        <div class="dialogue-line" id="dlg-u4-3">
+          <span class="speaker-pill alt">Kacaw & Rara</span>
+          <div>
+            <p class="amis-sentence">Ay valucu'an naku ku nipa'ini nu misu. Salipahak han i kasuvucan!</p>
+            <p class="zh-sentence">謝謝你給我這麼珍貴的禮物。祝你生日快樂！</p>
+          </div>
+          <button class="btn btn-soft" type="button" onclick="playPhrase('Ni-pa-i-ni nu mi-su Sa-li-pa-hak han i ka-su-vu-can', 'dlg-u4-3', '謝謝你的禮物。祝你生日快樂！')"><i data-lucide="volume-2" aria-hidden="true"></i> 聽音</button>
+        </div>
+      </div>
+
+      <div class="vocab-grid" id="vocab-grid-u4"></div>
+
+      <div class="mission-box">
+        <span class="kicker">單元四小組任務｜部落分享禮儀</span>
+        <h3 class="subhead">情境題：好朋友從花蓮帶了一盒手工 <em>turun</em>（麻糬）來送給你當作「珍貴的禮物」，並且祝福你天天 <em>salipahak</em>（快樂），請問「給予／禮物」的南勢阿美語怎麼說？</h3>
+        <div class="choice-grid" id="mission-u4-choices">
+          <button class="choice-btn" type="button" onclick="selectMissionChoice(4, 'A', this)">A. <strong>nipa'ini</strong>（給予／禮物）</button>
+          <button class="choice-btn" type="button" onclick="selectMissionChoice(4, 'B', this)">B. <strong>pakatelay</strong>（打電話）</button>
+          <button class="choice-btn" type="button" onclick="selectMissionChoice(4, 'C', this)">C. <strong>misa'usi</strong>（計算）</button>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm);">
+          <button class="btn btn-soft" type="button" onclick="toggleHint(4)"><i data-lucide="lightbulb" aria-hidden="true"></i> 查看小提示</button>
+          <button class="btn btn-primary" type="button" onclick="checkMission(4)"><i data-lucide="check-circle" aria-hidden="true"></i> 檢查答案與回饋</button>
+        </div>
+        <div class="feedback-banner hint" id="mission-u4-hint">小提示：Kacaw 說：「<em>Ay valucu'an naku ku nipa'ini nu misu</em>（謝謝你給我這麼珍貴的禮物）」！</div>
+        <div class="feedback-banner" id="mission-u4-feedback"></div>
+      </div>
+    </section>
+
+    <!-- 6. 互動測驗與元件 -->
+    <section class="section-block reveal" id="sec-quiz" aria-labelledby="quiz-title">
+      <div class="section-head">
+        <div class="section-head-copy">
+          <span class="kicker">綜合闖關｜建議 15 分鐘｜4 大互動測驗 + 小組自評</span>
+          <h2 class="section-title" id="quiz-title">互動測驗與<em>小組自評</em>大考驗</h2>
+        </div>
+        <span class="badge" id="quiz-score-badge">測驗得分：0 分</span>
+      </div>
+
+      <!-- 測驗 1：聽音辨圖 -->
+      <div class="mission-box" id="quiz-listen-pic">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+          <span class="kicker">測驗一｜聽音辨圖（共 4 題）</span>
+          <span class="tag" id="lp-progress">第 1 / 4 題</span>
+        </div>
+        <h3 class="subhead">聽聽看音節與元音發音，選出正確的單字插圖卡！</h3>
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-md);">
+          <button class="btn btn-primary" type="button" onclick="playListenPicAudio()"><i data-lucide="volume-2" aria-hidden="true"></i> 播放題目語音</button>
+          <div class="wave-bars" id="lp-wave" aria-hidden="true">
+            <span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span>
+          </div>
+          <button class="btn btn-soft" type="button" onclick="toggleListenPicHint()"><i data-lucide="help-circle" aria-hidden="true"></i> 音節小提示</button>
+          <button class="btn btn-soft" type="button" onclick="nextListenPic()"><i data-lucide="skip-forward" aria-hidden="true"></i> 下一題</button>
+        </div>
+        <div class="feedback-banner hint" id="lp-hint"></div>
+        <div class="vocab-grid" id="lp-options"></div>
+        <div class="feedback-banner" id="lp-feedback"></div>
+      </div>
+
+      <!-- 測驗 2：圖文拖曳分類籃 -->
+      <div class="mission-box" id="quiz-drag-drop">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+          <span class="kicker">測驗二｜圖文拖曳分類籃（支援滑鼠拖曳 & 手機點選）</span>
+          <button class="btn btn-soft" type="button" onclick="resetDragGame()"><i data-lucide="rotate-ccw" aria-hidden="true"></i> 重新洗牌</button>
+        </div>
+        <h3 class="subhead">把下面 8 張詞卡，放進最符合的 4 個部落主題籃子裡！（手機/平板請先點一下詞卡，再點要放入的籃子）</h3>
+        <div class="drag-pool" id="drag-pool" aria-label="待分類詞卡區"></div>
+        <div class="baskets-grid" id="baskets-grid"></div>
+        <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm);">
+          <button class="btn btn-soft" type="button" onclick="toggleDragHint()"><i data-lucide="lightbulb" aria-hidden="true"></i> 查看分類提示</button>
+          <button class="btn btn-primary" type="button" onclick="checkDragGame()"><i data-lucide="check-circle" aria-hidden="true"></i> 檢查分類結果</button>
+        </div>
+        <div class="feedback-banner hint" id="drag-hint">小提示：<strong>hemay（飯）、vaki（阿公）</strong>屬於部落起居；<strong>vuvu'（魚簍）、'urang（蝦）</strong>屬於河川漁獵；<strong>liyal（海）、midanguy（游泳）</strong>屬於自然休閒；<strong>turun（麻糬）、salipahak（快樂）</strong>屬於祝福分享！</div>
+        <div class="feedback-banner" id="drag-feedback"></div>
+      </div>
+
+      <!-- 測驗 3：聽音排序測驗 -->
+      <div class="mission-box" id="quiz-seq">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+          <span class="kicker">測驗三｜聽音排序測驗（依序排列 1 → 2 → 3）</span>
+          <button class="btn btn-soft" type="button" onclick="initSeqQuiz(true)"><i data-lucide="shuffle" aria-hidden="true"></i> 換一組音序</button>
+        </div>
+        <h3 class="subhead">點擊「依序播放 3 個單字」，仔細聆聽每個單字的音節數量與聲音順序，再依序點選下方詞卡排入 1、2、3 號位！</h3>
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-md);">
+          <button class="btn btn-primary" type="button" onclick="playSeqAudio()"><i data-lucide="play" aria-hidden="true"></i> 依序播放 3 個單字</button>
+          <span class="badge" id="seq-playing-label">準備就緒</span>
+        </div>
+        <div class="seq-slots" id="seq-slots"></div>
+        <div class="drag-pool" id="seq-pool" aria-label="排序候選詞卡"></div>
+        <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm);">
+          <button class="btn btn-soft" type="button" onclick="clearSeqSlots()"><i data-lucide="rotate-ccw" aria-hidden="true"></i> 清空重排</button>
+          <button class="btn btn-primary" type="button" onclick="checkSeqQuiz()"><i data-lucide="check-circle" aria-hidden="true"></i> 檢查順序</button>
+        </div>
+        <div class="feedback-banner" id="seq-feedback"></div>
+      </div>
+
+      <!-- 測驗 4：情境選擇題 -->
+      <div class="mission-box" id="quiz-scenario">
+        <span class="kicker">測驗四｜情境選擇題（4 題生活對話應用）</span>
+        <h3 class="subhead">和組員一起讀讀看情境，選出最適合的南勢阿美語回答！</h3>
+        <div id="scenario-list" style="display:grid; gap:var(--space-lg);"></div>
+      </div>
+
+      <!-- 小組自評表 -->
+      <div class="mission-box" id="group-rubric">
+        <span class="kicker">合作學習檢核｜3–4 人小組自評表</span>
+        <h3 class="subhead">請組員一起討論，為今天的合作學習給 1 到 3 顆星！</h3>
+        <div class="card-grid" id="rubric-grid"></div>
+        <div class="field-group">
+          <label class="field-label" for="input-group-reflection">小組學習心得（今天最喜歡哪個阿美語單字或部落故事？）</label>
+          <input class="input-pill" id="input-group-reflection" type="text" placeholder="寫下你們小隊的心得（例如：我們最喜歡 vuvu' 魚簍的永續捕魚智慧！）" oninput="saveRubricReflection()">
+        </div>
+        <div class="feedback-banner ok show" id="rubric-summary">目前小組自評總分：0 / 12 顆星，繼續加油！</div>
+      </div>
+    </section>
+
+    <!-- 7. 最終任務：Niyaru' 部落廣播員單字語音標籤大挑戰與學習證明完成頁 -->
+    <section class="section-block reveal" id="sec-final" aria-labelledby="final-title">
+      <div class="section-head">
+        <div class="section-head-copy">
+          <span class="kicker">最終任務｜建議 10 分鐘｜遊戲 NPC 語音資料庫實作</span>
+          <h2 class="section-title" id="final-title"><em>Niyaru'</em> 部落廣播員單字語音標籤大挑戰</h2>
+        </div>
+        <span class="badge" id="vo-count-badge">已錄製標記：0 筆 VO 標籤</span>
+      </div>
+
+      <div class="dialogue-box">
+        <h3 class="subhead"><i data-lucide="radio" aria-hidden="true"></i> 任務說明：為「部落冒險遊戲」設計 NPC 語音標籤（Voice Over Tags）</h3>
+        <p class="prose">恭喜小隊一路闖關到最後！現在請化身「部落廣播員」，參考教材遊戲語音資料庫，挑選一個部落場景並組合本課所學單字，填寫 VO 語音標籤後，點擊「模擬廣播試音」讓全組一起大聲朗讀 10 秒，再加入小組的語音資料庫吧！</p>
+
+        <div class="form-row">
+          <div class="field-group">
+            <label class="field-label" for="vo-preset-select">1. 選擇部落 NPC 場景模板</label>
+            <select class="select-pill" id="vo-preset-select" onchange="applyVoPreset()">
+              <option value="VO-001">VO-001｜部落早晨問候 NPC（單元一）</option>
+              <option value="VO-004">VO-004｜河床捕魚教學 NPC（單元二）</option>
+              <option value="VO-006">VO-006｜海邊興趣分享 NPC（單元三）</option>
+              <option value="VO-007">VO-007｜部落禮物與讚美 NPC（單元四）</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="vo-code-input">2. 語音標籤編號（VO ID）</label>
+            <input class="input-pill" id="vo-code-input" type="text" value="VO-001">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="vo-keyword-input">3. 綁定核心單字</label>
+            <input class="input-pill" id="vo-keyword-input" type="text" value="vaki, hemay">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field-group">
+            <label class="field-label" for="vo-amis-input">4. 南勢阿美語廣播台詞</label>
+            <input class="input-pill" id="vo-amis-input" type="text" value="Vaw! U ratar a talacuwa kisu? A milisu' kaku tu matu'asay.">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="vo-zh-input">5. 中文翻譯與觸發情境</label>
+            <input class="input-pill" id="vo-zh-input" type="text" value="早安，你要去哪裡？我要去探望長輩。（部落早晨NPC問候）">
+          </div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-md);">
+          <button class="btn btn-secondary" type="button" onclick="rehearseBroadcast()"><i data-lucide="mic" aria-hidden="true"></i> 模擬部落廣播試音（含音節領讀）</button>
+          <div class="wave-bars" id="vo-wave" aria-hidden="true">
+            <span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span>
+          </div>
+          <span class="badge" id="vo-timer-badge">朗讀演練計時：待命</span>
+          <button class="btn btn-primary" type="button" onclick="addVoTag()"><i data-lucide="plus-circle" aria-hidden="true"></i> 加入語音資料庫並完成挑戰</button>
+        </div>
+
+        <div class="feedback-banner" id="vo-feedback"></div>
+
+        <div class="vo-table-wrap">
+          <table class="vo-table">
+            <thead>
+              <tr>
+                <th>VO 編號</th>
+                <th>核心單字</th>
+                <th>南勢阿美語台詞</th>
+                <th>漢譯與遊戲情境</th>
+                <th>試聽</th>
+              </tr>
+            </thead>
+            <tbody id="vo-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 學習證明完成頁 -->
+      <div class="certificate-card" id="certificate-area">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-md);">
+          <div>
+            <span class="kicker"><i data-lucide="award" aria-hidden="true"></i> 學習證明完成頁｜Niyaru' 單字大冒險</span>
+            <h3 class="section-title" style="margin-top:var(--space-xs);">南勢阿美語部落探索學習證明</h3>
+          </div>
+          <span class="badge" id="cert-rank-badge">見習探險隊</span>
+        </div>
+
+        <p class="prose" id="cert-statement">茲證明 <strong>尚未命名小隊</strong> 完成《Niyaru' 單字大冒險》80 分鐘南勢阿美語國小中年級合作學習課程，認識元音與聲母詞彙、氣候生態漁獵智慧及部落共享文化。</p>
+
+        <div class="cert-stats">
+          <div class="cert-tile">
+            <div class="cert-tile-num" id="cert-vocab-count">0 / 24</div>
+            <div>學會單字數</div>
+          </div>
+          <div class="cert-tile">
+            <div class="cert-tile-num" id="cert-unit-count">0 / 4</div>
+            <div>完成單元任務</div>
+          </div>
+          <div class="cert-tile">
+            <div class="cert-tile-num" id="cert-quiz-score">0</div>
+            <div>互動測驗總分</div>
+          </div>
+          <div class="cert-tile">
+            <div class="cert-tile-num" id="cert-star-count">0 / 12</div>
+            <div>小組自評星等</div>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-md); background-color:var(--surface-container); padding:var(--space-md) var(--space-lg); border-radius:var(--rounded);">
+          <div>
+            <strong>完成小隊與組員：</strong><span id="cert-members-text">尚未填寫組員名單</span><br>
+            <strong>頒發日期：</strong><span>2026 年 12 月 18 日</span>｜<strong>廣播作品：</strong><span id="cert-vo-summary">0 筆 VO 標籤</span>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm);">
+            <button class="btn btn-primary" type="button" onclick="downloadLearningRecord()"><i data-lucide="download" aria-hidden="true"></i> 下載學習證明紀錄</button>
+            <button class="btn btn-soft" type="button" id="btn-reset-all" onclick="resetAllProgress(this)"><i data-lucide="rotate-ccw" aria-hidden="true"></i> 重置冒險進度</button>
+          </div>
+        </div>
+        <div class="feedback-banner" id="cert-download-feedback"></div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <strong>教材與教學依據說明</strong>
+      <span>本自學網站詞彙拼寫與對話內容取材自：財團法人原住民族語言研究發展基金會《原住民族語初級教材：生活會話篇（上）（中）（下）南勢阿美語》、《原住民族語基礎教材：字母篇 南勢阿美語教師手冊》（臺北市立大學設計製作，依原民會「原住民族語言書寫系統」書寫），並整合「Niyaru' 部落生活與自然探索」素養導向教學設計。</span>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* ================= DATA MODEL (All strings in template literals) ================= */
+    const VOCAB_LIST = [
+      /* Unit 1 (6) */
+      { id: `apalu`, unit: 1, word: `apalu`, syllables: [`a`, `pa`, `lu`], phonetic: `a · pa · lu`, zh: `麵包果`, tag: `元音 a`, example: `Ma'ulah ci vaki tu apalu.（阿公喜歡吃麵包果。）`, hint: `開頭是元音 a，有 3 個音節 a-pa-lu` },
+      { id: `hemay`, unit: 1, word: `hemay`, syllables: [`he`, `may`], phonetic: `he · may`, zh: `飯`, tag: `元音 e / 聲母 h`, example: `Caay pivecul, u hemay ku taenekay.（點心吃不飽，還是吃飯好。）`, hint: `2 個音節 he-may，是部落主食米飯` },
+      { id: `ising`, unit: 1, word: `ising`, syllables: [`i`, `sing`], phonetic: `i · sing`, zh: `醫生`, tag: `元音 i`, example: `Tayra i isin a mikinsa.（去醫院找醫生檢查。）`, hint: `開頭是元音 i，和中文「醫生」發音很接近` },
+      { id: `ukak`, unit: 1, word: `ukak`, syllables: [`u`, `kak`], phonetic: `u · kak`, zh: `骨頭`, tag: `元音 u`, example: `Maulah ku wacu tu ukak.（小狗喜歡骨頭。）`, hint: `開頭是元音 u，2 個音節 u-kak` },
+      { id: `ungay`, unit: 1, word: `ungay`, syllables: [`u`, `ngay`], phonetic: `u · ngay`, zh: `猴子`, tag: `元音 u`, example: `I lutuk ku ungay.（猴子在山上。）`, hint: `開頭是元音 u，後面是 ng 鼻音 u-ngay` },
+      { id: `vaki`, unit: 1, word: `vaki`, syllables: [`va`, `ki`], phonetic: `va · ki`, zh: `阿公`, tag: `部落長輩`, example: `Kapah tu haw ca vaki?（阿公他們都好嗎？）`, hint: `2 個音節 va-ki，是對爺爺或外公的親切稱呼` },
+
+      /* Unit 2 (7) */
+      { id: `cidalan`, unit: 2, word: `cidalan`, syllables: [`ci`, `da`, `lan`], phonetic: `ci · da · lan`, zh: `晴天`, tag: `天氣觀察`, example: `Mamaan ku remiad anini? Cidalan.（今天天氣如何？是晴天。）`, hint: `cidal 是太陽，加上 -an 就是 3 音節的晴天` },
+      { id: `valiyusan`, unit: 2, word: `valiyusan`, syllables: [`va`, `li`, `yu`, `san`], phonetic: `va · li · yu · san`, zh: `颱風`, tag: `天氣觀察`, example: `A valiyusan sa ku nikatengilan tu tilivi.（聽電視說有颱風。）`, hint: `4 個音節 va-li-yu-san，形容風雨很大的天氣` },
+      { id: `tavukud`, unit: 2, word: `tavukud`, syllables: [`ta`, `vu`, `kud`], phonetic: `ta · vu · kud`, zh: `八卦網`, tag: `傳統漁具`, example: `Tayra i tarawadaw a mitavukud ku Pangcah.（族人到河床撒八卦網。）`, hint: `3 個音節 ta-vu-kud，圓形撒開的魚網` },
+      { id: `vuvu`, unit: 2, word: `vuvu'`, syllables: [`vu`, `vu'`], phonetic: `vu · vu'`, zh: `魚簍`, tag: `傳統漁具`, example: `U vuvu' ku sapialaan tu vuting.（用魚簍來捕捉與裝魚。）`, hint: `可愛的疊音 vu-vu'，竹編的捕魚簍` },
+      { id: `salil`, unit: 2, word: `salil`, syllables: [`sa`, `lil`], phonetic: `sa · lil`, zh: `堵魚網`, tag: `傳統漁具`, example: `U tavukud, u vuvu' atu salil.（使用八卦網、魚簍與堵魚網。）`, hint: `2 個音節 sa-lil，拉在河道攔魚的網` },
+      { id: `urang`, unit: 2, word: `'urang`, syllables: [`'u`, `rang`], phonetic: `'u · rang`, zh: `蝦`, tag: `河川生物`, example: `Tahekal amin ku 'urang atu tuda.（有很多蝦子和鰻魚出來。）`, hint: `喉塞音 'u-rang 開頭，2 個音節` },
+      { id: `tuda`, unit: 2, word: `tuda`, syllables: [`tu`, `da`], phonetic: `tu · da`, zh: `鰻魚`, tag: `河川生物`, example: `Adihay ku 'urang atu tuda i tarawadaw.（河川裡有許多蝦和鰻魚。）`, hint: `2 個音節 tu-da，身體長長的魚類` },
+
+      /* Unit 3 (8) */
+      { id: `kilang`, unit: 3, word: `kilang`, syllables: [`ki`, `lang`], phonetic: `ki · lang`, zh: `樹`, tag: `聲母 k`, example: `Tarakaway kina kilang.（這棵樹很高大。）`, hint: `聲母 k 開頭，2 個音節 ki-lang` },
+      { id: `liyal`, unit: 3, word: `liyal`, syllables: [`li`, `yal`], phonetic: `li · yal`, zh: `海`, tag: `聲母 l`, example: `Paremiad sa i liyaliyalan a pacemut.（整天在海邊釣魚。）`, hint: `聲母 l 開頭，2 個音節 li-yal` },
+      { id: `lamal`, unit: 3, word: `lamal`, syllables: [`la`, `mal`], phonetic: `la · mal`, zh: `火`, tag: `聲母 l`, example: `Vangcal ku lamal i paputal.（院子裡的營火很溫暖。）`, hint: `聲母 l 開頭，前後都有 l 的 la-mal` },
+      { id: `mata`, unit: 3, word: `mata`, syllables: [`ma`, `ta`], phonetic: `ma · ta`, zh: `眼睛`, tag: `聲母 m`, example: `Vangcal ku mata nu wawa.（小孩的眼睛很明亮。）`, hint: `聲母 m 開頭，2 個音節 ma-ta` },
+      { id: `luma`, unit: 3, word: `luma'`, syllables: [`lu`, `ma'`], phonetic: `lu · ma'`, zh: `家`, tag: `聲母 l / m`, example: `Katayni hen i luma'!（來家裡坐坐吧！）`, hint: `2 個音節 lu-ma'，尾巴有喉塞音 '` },
+      { id: `midanguy`, unit: 3, word: `midanguy`, syllables: [`mi`, `da`, `nguy`], phonetic: `mi · da · nguy`, zh: `游泳`, tag: `休閒活動`, example: `Maulah kaku a midanguy.（我的興趣是游泳。）`, hint: `3 個音節 mi-da-nguy，水上活動` },
+      { id: `misasing`, unit: 3, word: `misasing`, syllables: [`mi`, `sa`, `sing`], phonetic: `mi · sa · sing`, zh: `攝影`, tag: `休閒活動`, example: `Maulah kaku a misasing tu i liyalay.（我喜歡拍攝海邊風景。）`, hint: `3 個音節 mi-sa-sing，sasing 就是照片` },
+      { id: `pacemut`, unit: 3, word: `pacemut`, syllables: [`pa`, `ce`, `mut`], phonetic: `pa · ce · mut`, zh: `釣魚`, tag: `休閒活動`, example: `Pihaceng ku ulah a pacemut.（非常喜歡釣魚。）`, hint: `3 個音節 pa-ce-mut，拿釣竿在海邊釣魚` },
+
+      /* Unit 4 (3) */
+      { id: `turun`, unit: 4, word: `turun`, syllables: [`tu`, `run`], phonetic: `tu · run`, zh: `麻糬`, tag: `部落美食`, example: `Ini ku ni kerid tu turun.（這是我帶回來的麻糬。）`, hint: `2 個音節 tu-run，花蓮阿美族最有名的點心` },
+      { id: `nipa_ini`, unit: 4, word: `nipa'ini`, syllables: [`ni`, `pa`, `'i`, `ni`], phonetic: `ni · pa · 'i · ni`, zh: `禮物／給予`, tag: `分享精神`, example: `Ay valucu'an naku ku nipa'ini nu misu.（謝謝你給我這麼珍貴的禮物。）`, hint: `4 個音節 ni-pa-'i-ni，代表心意與分享` },
+      { id: `salipahak`, unit: 4, word: `salipahak`, syllables: [`sa`, `li`, `pa`, `hak`], phonetic: `sa · li · pa · hak`, zh: `快樂`, tag: `祝福心情`, example: `Salipahak han i kasuvucan kisu!（祝你生日快樂！）`, hint: `4 個音節 sa-li-pa-hak，表示開心的樣子` }
+    ];
+
+    const LISTEN_PIC_QUESTIONS = [
+      { target: `apalu`, choices: [`apalu`, `hemay`, `ising`, `vaki`] },
+      { target: `tavukud`, choices: [`cidalan`, `tavukud`, `urang`, `tuda`] },
+      { target: `midanguy`, choices: [`kilang`, `lamal`, `midanguy`, `luma`] },
+      { target: `turun`, choices: [`turun`, `nipa_ini`, `salipahak`, `mata`] }
+    ];
+
+    const DRAG_ITEMS = [
+      { id: `hemay`, basket: `b1`, label: `hemay（飯）` },
+      { id: `vaki`, basket: `b1`, label: `vaki（阿公）` },
+      { id: `vuvu`, basket: `b2`, label: `vuvu'（魚簍）` },
+      { id: `urang`, basket: `b2`, label: `'urang（蝦）` },
+      { id: `liyal`, basket: `b3`, label: `liyal（海）` },
+      { id: `midanguy`, basket: `b3`, label: `midanguy（游泳）` },
+      { id: `turun`, basket: `b4`, label: `turun（麻糬）` },
+      { id: `salipahak`, basket: `b4`, label: `salipahak（快樂）` }
+    ];
+
+    const DRAG_BASKETS = [
+      { id: `b1`, title: `部落起居籃`, desc: `單元一：生活與長輩` },
+      { id: `b2`, title: `氣候漁獵籃`, desc: `單元二：河川與漁具` },
+      { id: `b3`, title: `自然休閒籃`, desc: `單元三：自然與運動` },
+      { id: `b4`, title: `祝福分享籃`, desc: `單元四：美食與心意` }
+    ];
+
+    const SEQ_SETS = [
+      [`vaki`, `cidalan`, `turun`],
+      [`hemay`, `tavukud`, `liyal`],
+      [`ising`, `vuvu`, `salipahak`]
+    ];
+
+    const SCENARIO_QUESTIONS = [
+      {
+        id: `sc1`,
+        prompt: `1. 早晨在部落遇到鄰居，對方問你「Vaw! U ratar a talacuwa kisu?」，你要去探望長輩，應該怎麼回答？`,
+        options: [
+          { key: `A`, text: `A milisu' kaku tu matu'asay.（我要去探望長輩。）` },
+          { key: `B`, text: `A valiyusan sa ku tilivi.（聽電視說有颱風。）` },
+          { key: `C`, text: `Maulah kaku a pacemut.（我喜歡釣魚。）` }
+        ],
+        answer: `A`,
+        explain: `回答得很棒！「milisu' tu matu'asay」就是探望長輩，展現尊長美德。`
+      },
+      {
+        id: `sc2`,
+        prompt: `2. Kulas 說颱風來時可以帶「tavukud, vuvu', salil」到河床，請問這是去哪裡做什麼？`,
+        options: [
+          { key: `A`, text: `去醫院看醫生（ising）` },
+          { key: `B`, text: `到河床捕魚（mivuting），觀察 'urang（蝦）與 tuda（鰻魚）` },
+          { key: `C`, text: `在家裡切麵包果（apalu）` }
+        ],
+        answer: `B`,
+        explain: `答對了！八卦網、魚簍和堵魚網都是阿美族傳統捕魚用具，順應自然觀察蝦與鰻魚！`
+      },
+      {
+        id: `sc3`,
+        prompt: `3. 朋友問你「U maan ku kaulahan nu misu a midemak?」，你想告訴他你喜歡去海邊攝影，該選哪一句？`,
+        options: [
+          { key: `A`, text: `Maulah kaku a misasing i liyal.（我喜歡在海邊攝影。）` },
+          { key: `B`, text: `Caay pivecul ku hemay.（飯吃不飽。）` },
+          { key: `C`, text: `Salipahak han i kasuvucan.（祝你生日快樂。）` }
+        ],
+        answer: `A`,
+        explain: `太厲害了！「misasing」是攝影，「liyal」是海，組合起來超道地！`
+      },
+      {
+        id: `sc4`,
+        prompt: `4. 好友送你從花蓮帶來的 turun（麻糬）並祝你天天快樂，下列哪一組詞彙最符合這個溫馨時刻？`,
+        options: [
+          { key: `A`, text: `ukak（骨頭）與 ungay（猴子）` },
+          { key: `B`, text: `valiyusan（颱風）與 lamal（火）` },
+          { key: `C`, text: `nipa'ini（禮物／心意）與 salipahak（快樂）` }
+        ],
+        answer: `C`,
+        explain: `完全正確！「nipa'ini」表達珍貴的禮物與給予，「salipahak」則是滿滿的快樂祝福！`
+      }
+    ];
+
+    const RUBRIC_CRITERIA = [
+      { id: `r1`, title: `1. 勇於開口唸讀`, desc: `組員輪流點讀音節，大聲念出南勢阿美語單字` },
+      { id: `r2`, title: `2. 小組合作傾聽`, desc: `討論任務時互相幫忙、尊重彼此想法` },
+      { id: `r3`, title: `3. 認識部落文化`, desc: `理解探望長輩、永續捕魚與熱情分享的精神` },
+      { id: `r4`, title: `4. 完成廣播任務`, desc: `順利錄製與演練 NPC 部落廣播語音標籤` }
+    ];
+
+    const VO_PRESETS = {
+      'VO-001': {
+        code: `VO-001`,
+        keyword: `vaki, hemay`,
+        amis: `Vaw! U ratar a talacuwa kisu? A milisu' kaku tu matu'asay.`,
+        zh: `早安，你要去哪裡？我要去探望長輩。（部落 NPC 早晨問候語）`
+      },
+      'VO-004': {
+        code: `VO-004`,
+        keyword: `tavukud, vuvu', salil`,
+        amis: `U tavukud, u vuvu' atu salil, maalatu ku vuting.`,
+        zh: `用八卦網、魚簍及堵魚網就可以捕魚了。（漁獵道具教學 NPC）`
+      },
+      'VO-006': {
+        code: `VO-006`,
+        keyword: `midanguy, liyal`,
+        amis: `U maan ku kaulahan nu misu? Maulah kaku a midanguy i liyal.`,
+        zh: `你的興趣是什麼？我喜歡在海邊游泳。（角色社交對話觸發）`
+      },
+      'VO-007': {
+        code: `VO-007`,
+        keyword: `turun, nipa'ini, salipahak`,
+        amis: `Kapah ku suwal isu tu nu Pangcah! Ini ku turun, salipahak han!`,
+        zh: `你的族語說得很好！這裡有麻糬禮物，祝你快樂！（任務完成讚賞 NPC）`
+      }
+    };
+
+    /* ================= RUNTIME STATE ================= */
+    let appState = {
+      teamName: ``,
+      member1: ``,
+      member2: ``,
+      member3: ``,
+      learnedIds: [],
+      missionSelections: {},
+      missionDone: {},
+      lpIndex: 0,
+      lpSolved: [],
+      dragAssignments: {},
+      dragSolved: false,
+      seqIndex: 0,
+      seqSlots: [null, null, null],
+      seqSolved: false,
+      scenarioAnswers: {},
+      rubricStars: { r1: 0, r2: 0, r3: 0, r4: 0 },
+      reflection: ``,
+      voTags: [
+        { code: `VO-001`, keyword: `vaki`, amis: `Vaw! U ratar a talacuwa kisu?`, zh: `早安，你要去哪裡？（系統示範 NPC）` }
+      ],
+      selectedDragToken: null
+    };
+
+    let audioCtx = null;
+    let timerHandle = null;
+
+    /* ================= VECTOR ILLUSTRATIONS (Using :root CSS tokens only) ================= */
+    function getVocabSvg(id) {
+      const svgs = {
+        apalu: `<svg viewBox="0 0 80 80" width="68" height="68" aria-hidden="true"><path d="M40 12 Q52 6 56 18 Q44 22 40 12 Z" fill="var(--illu-leaf-dark)"/><circle cx="40" cy="45" r="24" fill="var(--illu-leaf)"/><circle cx="32" cy="38" r="3" fill="var(--illu-leaf-dark)"/><circle cx="46" cy="36" r="3" fill="var(--illu-leaf-dark)"/><circle cx="38" cy="52" r="3" fill="var(--illu-leaf-dark)"/><circle cx="50" cy="50" r="3" fill="var(--illu-leaf-dark)"/><circle cx="28" cy="50" r="3" fill="var(--illu-leaf-dark)"/></svg>`,
+        hemay: `<svg viewBox="0 0 80 80" width="68" height="68" aria-hidden="true"><path d="M22 36 Q40 18 58 36 Z" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2.5"/><path d="M16 36 H64 Q60 62 40 62 Q20 62 16 36 Z" fill="var(--primary)"/><rect x="30" y="62" width="20" height="6" rx="3" fill="var(--secondary)"/><path d="M32 16 Q35 10 32 6 M42 14 Q45 8 42 4 M50 16 Q53 10 50 6" stroke="var(--outline)" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg>`,
+        ising: `<svg viewBox="0 0 80 80" width="68" height="68" aria-hidden="true"><rect x="16" y="18" width="48" height="48" rx="14" fill="var(--surface-container-low)" stroke="var(--tertiary)" stroke-width="3"/><rect x="35" y="28" width="10" height="28" rx="4" fill="var(--error)"/><rect x="26" y="37" width="28" height="10" rx="4" fill="var(--error)"/></svg>`,
+        ukak: `<svg viewBox="0 0 80 80" width="68" height="68" aria-hidden="true"><g transform="rotate(-25 40 40)"><rect x="20" y="34" width="40" height="12" rx="4" fill="var(--illu-cream)" stroke="var(--on-surface)" stroke-width="2.5"/><circle cx="18" cy="33" r="7" fill="var(--illu-cream)" stroke="var(--on-surface)" stroke-width="2.5"/><circle cx="18" cy="47" r="7" fill="var(--illu-cream)" stroke="var(--on-surface)" stroke-width="2.5"/><circle cx="62" cy="33" r="7" fill="var(--illu-cream)" stroke="var(--on-surface)" stroke-width="2.5"/><circle cx="62" cy="47" r="7" fill="var(--illu-cream)" stroke="var(--on-surface)" stroke-width="2.5"/></g></svg>`,
+        ungay: `<svg viewBox="0 0 80 80" width="68" height="68" aria-hidden="true"><circle cx="18" cy="40" r="10" fill="var(--illu-wood)"/><circle cx="62" cy="40" r="10" fill="var(--illu-wood)"/><circle cx="40" cy="42" r="22" fill="var(--illu-wood)"/><ellipse cx="40" cy="48" rx="16" ry="12" fill="var(--illu-wood-light)"/><circle cx="33" cy="36" r="3.5" fill="var(--on-surface)"/><circle cx="47" cy="36" r="3.5" fill="var(--on-surface)"/><path d="M33 50 Q40 56 47 50" stroke="var(--on-surface)" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`,
+        vaki: `<svg viewBox="0 0 80 80" width="68" height="68" aria-hidden="true"><circle cx="40" cy="40" r="22" fill="var(--illu-wood-light)"/><path d="M18 32 Q40 16 62 32 L62 24 Q40 10 18 24 Z" fill="var(--primary)"/><path d="M24 48 Q40 66 56 48 Q48 64 40 64 Q32 64 24 48 Z" fill="var(--surface-container-low)"/><circle cx="33" cy="38" r="3" fill="var(--on-surface)"/><circle cx="47" cy="38" r="3" fill="var(--on-surface)"/><path d="M34 46 Q40 51 46 46" stroke="var(--on-surface)" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`,
+        cidalan: `<svg viewBox="0 0 80 80" width="68" height="68" aria-hidden="true"><circle cx="40" cy="40" r="18" fill="var(--illu-sun)"/><g stroke="var(--illu-sun)" stroke-width="4" stroke-linecap="round"><line x1="40" y1="10" x2="40" y2="17"/><line x1="40" y1="63" x2="40" y2="70"/><line x1="10" y1="40" x2="17" y2="40"/><line x1="63" y1="40" x2="70" y2="40"/><line x1="19" y1="19" x2="24" y2="24"/><line x1="56" y1="56" x2="61" y2="61"/><line x1="61" y1="19" x2="56" y2="24"/><line x1="24" y1="56" x2="19" y2="61"/></g></svg>`,
+        valiyusan: `<svg viewBox="0 0 80 80" width="68" height="68" aria-hidden="true"><path d="M48 20 C24 14 14 34 28 48 C40 58 62 48 54 32 C48 22 32 28 36 38" fill="none" stroke="var(--secondary)" stroke-width="5" stroke-linecap="round"/><path d="M22 60 L18 70 M40 60 L36 70 M58 60 L54 70" stroke="var(--tertiary)" stroke-width="3.5" stroke-linecap="round"/></svg>`,
+        tavukud: `<svg viewBox="0 0 80 80" width="68" height="68" aria-hidden="true"><path d="M40 14 L14 62 Q40 70 66 62 Z" fill="var(--tertiary-soft)" stroke="var(--secondary)" stroke-width="3" stroke-linejoin="round"/><line x1="40" y1="14" x2="40" y2="66" stroke="var(--secondary)" stroke-width="2"/><line x1="40" y1="14" x2="26" y2="64" stroke="var(--secondary)" stroke-width="2"/><line x1="40" y1="14" x2="54" y2="64" stroke="var(--secondary)" stroke-width="2"/><circle cx="14" cy="62" r="4" fill="var(--primary)"/><circle cx="40" cy="66" r="4" fill="var(--primary)"/><circle cx="66" cy="62" r="4" fill="var(--primary)"/></svg>`,
+        "vuvu": `<svg viewBox="0 0 80 80" width="68" height="68" aria-hidden="true"><path d="M26 20 L54 20 L62 60 Q40 68 18 60 Z" fill="var(--illu-wood-light)" stroke="var(--illu-wood)" stroke-width="3"/><line x1="22" y1="34" x2="58" y2="34" stroke="var(--illu-wood)" stroke-width="2.5"/><line x1="20" y1="48" x2="60" y2="48" stroke="var(--illu-wood)" stroke-width="2.5"/><line x1="34" y1="20" x2="30" y2="62" stroke="var(--illu-wood)" stroke-width="2"/><line x1="46" y1="20" x2="50" y2="62" stroke="var(--illu-wood)" stroke-width="2"/></svg>`,
+        salil: `<svg viewBox="0 0 80 80" width="68" height="68" aria-hidden="true"><rect x="14" y="24" width="52" height="34" rx="6" fill="var(--tertiary-soft)" stroke="var(--tertiary)" stroke-width="3"/><path d="M14 35 H66 M14 46 H66 M27 24 V58 M40 24 V58 M53 24 V58" stroke="var(--secondary)" stroke-width="2"/><line x1="14" y1="16" x2="14" y2="66" stroke="var(--illu-wood)" stroke-width="4" stroke-linecap="round"/><line x1="66" y1="16" x2="66" y2="66" stroke="var(--illu-wood)" stroke-width="4" stroke-linecap="round"/></svg>`,
+        "urang": `<svg viewBox="0 0 80 80" width="68" height="68" aria-hidden="true"><path d="M56 34 C56 18 32 16 24 32 C18 46 28 60 44 58 L36 48 C30 46 32 34 42 34 Z" fill="var(--illu-coral)"/><path d="M54 26 Q66 16 70 24 M56 32 Q68 28 70 36" stroke="var(--primary)" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="48" cy="27" r="2.5" fill="var(--on-surface)"/></svg>`,
+        tuda: `<svg viewBox="0 0 80 80" width="68" height="68" aria-hidden="true"><path d="M14 50 Q28 24 42 44 T68 32" fill="none" stroke="var(--secondary)" stroke-width="11" stroke-linecap="round"/><circle cx="64" cy="31" r="2.5" fill="var(--surface-container-low)"/></svg>`,
+        kilang: `<svg viewBox="0 0 80 80" width="68" height="68" aria-hidden="true"><rect x="35" y="42" width="10" height="26" rx="4" fill="var(--illu-wood)"/><circle cx="40" cy="30" r="18" fill="var(--illu-leaf)"/><circle cx="27" cy="36" r="12" fill="var(--illu-leaf-dark)"/><circle cx="53" cy="36" r="12" fill="var(--illu-leaf-dark)"/></svg>`,
+        liyal: `<svg viewBox="0 0 80 80" width="68" height="68" aria-hidden="true"><path d="M10 46 Q24 30 38 44 T68 42 L68 64 L10 64 Z" fill="var(--tertiary)"/><path d="M10 56 Q28 46 44 56 T70 54" fill="none" stroke="var(--surface-container-low)" stroke-width="3.5" stroke-linecap="round"/></svg>`,
+        lamal: `<svg viewBox="0 0 80 80" width="68" height="68" aria-hidden="true"><path d="M40 12 C56 30 62 46 48 60 C44 64 36 64 32 60 C18 46 24 30 40 12 Z" fill="var(--illu-flame)"/><path d="M40 28 C48 38 50 48 43 56 C41 58 39 58 37 56 C30 48 32 38 40 28 Z" fill="var(--illu-sun-light)"/><rect x="22" y="60" width="36" height="8" rx="4" fill="var(--illu-wood)"/></svg>`,
+        mata: `<svg viewBox="0 0 80 80" width="68" height="68" aria-hidden="true"><path d="M12 40 Q40 16 68 40 Q40 64 12 40 Z" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="3"/><circle cx="40" cy="40" r="12" fill="var(--secondary)"/><circle cx="40" cy="40" r="6" fill="var(--on-surface)"/><circle cx="44" cy="36" r="2.5" fill="var(--surface-container-low)"/></svg>`,
+        "luma": `<svg viewBox="0 0 80 80" width="68" height="68" aria-hidden="true"><polygon points="14,38 40,14 66,38" fill="var(--primary)"/><rect x="20" y="38" width="40" height="28" rx="4" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="3"/><rect x="34" y="46" width="12" height="20" rx="3" fill="var(--secondary)"/></svg>`,
+        midanguy: `<svg viewBox="0 0 80 80" width="68" height="68" aria-hidden="true"><circle cx="52" cy="28" r="8" fill="var(--primary)"/><path d="M22 44 Q36 30 48 38" stroke="var(--primary)" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M12 52 Q26 42 40 52 T68 52 L68 64 L12 64 Z" fill="var(--tertiary)"/></svg>`,
+        misasing: `<svg viewBox="0 0 80 80" width="68" height="68" aria-hidden="true"><rect x="28" y="18" width="16" height="8" rx="3" fill="var(--secondary)"/><rect x="14" y="24" width="52" height="38" rx="10" fill="var(--secondary)"/><circle cx="40" cy="43" r="13" fill="var(--surface-container-low)"/><circle cx="40" cy="43" r="8" fill="var(--tertiary)"/><circle cx="56" cy="32" r="3" fill="var(--illu-sun-light)"/></svg>`,
+        pacemut: `<svg viewBox="0 0 80 80" width="68" height="68" aria-hidden="true"><path d="M16 62 Q32 22 60 16" stroke="var(--illu-wood)" stroke-width="4" fill="none" stroke-linecap="round"/><line x1="60" y1="16" x2="60" y2="46" stroke="var(--outline)" stroke-width="2"/><ellipse cx="56" cy="54" rx="11" ry="7" fill="var(--tertiary)"/><polygon points="44,54 36,48 36,60" fill="var(--tertiary)"/></svg>`,
+        turun: `<svg viewBox="0 0 80 80" width="68" height="68" aria-hidden="true"><ellipse cx="40" cy="56" rx="26" ry="8" fill="var(--illu-leaf)"/><ellipse cx="32" cy="46" rx="12" ry="9" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2.5"/><ellipse cx="48" cy="46" rx="12" ry="9" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2.5"/><ellipse cx="40" cy="38" rx="12" ry="9" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2.5"/></svg>`,
+        "nipa_ini": `<svg viewBox="0 0 80 80" width="68" height="68" aria-hidden="true"><rect x="18" y="30" width="44" height="34" rx="6" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="3"/><rect x="36" y="30" width="8" height="34" fill="var(--primary)"/><rect x="18" y="42" width="44" height="8" fill="var(--primary)"/><circle cx="33" cy="24" r="6" fill="none" stroke="var(--primary)" stroke-width="3.5"/><circle cx="47" cy="24" r="6" fill="none" stroke="var(--primary)" stroke-width="3.5"/></svg>`,
+        salipahak: `<svg viewBox="0 0 80 80" width="68" height="68" aria-hidden="true"><polygon points="40,12 48,30 68,32 52,45 57,64 40,54 23,64 28,45 12,32 32,30" fill="var(--illu-sun)"/><circle cx="35" cy="38" r="2.5" fill="var(--on-surface)"/><circle cx="45" cy="38" r="2.5" fill="var(--on-surface)"/><path d="M35 45 Q40 50 45 45" stroke="var(--on-surface)" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`
+      };
+      return svgs[id] || svgs.apalu;
+    }
+
+    /* ================= DETERMINISTIC SYLLABLE FORMANT AUDIO ENGINE ================= */
+    function ensureAudioCtx() {
+      if (!audioCtx) {
+        const AudioCtor = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtor) {
+          audioCtx = new AudioCtor();
+        }
+      }
+      if (audioCtx && audioCtx.state === `suspended`) {
+        audioCtx.resume().catch(function() {});
+      }
+      return audioCtx;
+    }
+
+    function getVowelFormants(syl) {
+      const s = syl.toLowerCase();
+      if (s.includes(`i`)) return { f1: 310, f2: 2250, pitch: 310 };
+      if (s.includes(`u`)) return { f1: 340, f2: 840, pitch: 255 };
+      if (s.includes(`e`)) return { f1: 520, f2: 1500, pitch: 275 };
+      return { f1: 740, f2: 1220, pitch: 285 }; /* 'a' */
+    }
+
+    function playSyllableList(syllables, onStep, onDone) {
+      const ctx = ensureAudioCtx();
+      const stepMs = 310;
+      syllables.forEach(function(syl, idx) {
+        setTimeout(function() {
+          if (onStep) onStep(idx);
+          if (ctx) {
+            const now = ctx.currentTime;
+            const formants = getVowelFormants(syl);
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            const filter = ctx.createBiquadFilter();
+            osc.type = `triangle`;
+            osc.frequency.setValueAtTime(formants.pitch, now);
+            osc.frequency.exponentialRampToValueAtTime(formants.pitch * 1.06, now + 0.12);
+
+            filter.type = `bandpass`;
+            filter.frequency.setValueAtTime((formants.f1 + formants.f2) * 0.45, now);
+            filter.Q.setValueAtTime(3.2, now);
+
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.exponentialRampToValueAtTime(0.24, now + 0.04);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+
+            osc.connect(filter);
+            filter.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.27);
+          }
+        }, idx * stepMs);
+      });
+      setTimeout(function() {
+        if (onDone) onDone();
+      }, syllables.length * stepMs + 140);
+    }
+
+    function playWordAudio(id) {
+      const item = VOCAB_LIST.find(function(v) { return v.id === id; });
+      if (!item) return;
+      const chips = document.querySelectorAll(`[data-syl-word="${id}"] .syllable-chip`);
+      playSyllableList(
+        item.syllables,
+        function(idx) {
+          chips.forEach(function(c, ci) {
+            if (ci === idx) c.classList.add(`lit`);
+            else c.classList.remove(`lit`);
+          });
+        },
+        function() {
+          chips.forEach(function(c) { c.classList.remove(`lit`); });
+        }
+      );
+    }
+
+    function speakMandarinMeaning(zhText) {
+      if (`speechSynthesis` in window) {
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(zhText);
+          utter.lang = `zh-TW`;
+          utter.rate = 0.95;
+          window.speechSynthesis.speak(utter);
+        } catch (e) {
+          /* Safe fallback if speechSynthesis blocked */
+        }
+      }
+    }
+
+    function playPhrase(phoneticStr, elementId, zhHint) {
+      const el = document.getElementById(elementId);
+      if (el) el.classList.add(`is-speaking`);
+      const parts = phoneticStr.split(/[\s-]+/).filter(Boolean).slice(0, 10);
+      playSyllableList(parts, null, function() {
+        if (el) el.classList.remove(`is-speaking`);
+        if (zhHint) speakMandarinMeaning(zhHint);
+      });
+    }
+
+    /* ================= RENDERING FUNCTIONS ================= */
+    function renderVocabUnits() {
+      [1, 2, 3, 4].forEach(function(unitNum) {
+        const container = document.getElementById(`vocab-grid-u${unitNum}`);
+        if (!container) return;
+        const unitItems = VOCAB_LIST.filter(function(v) { return v.unit === unitNum; });
+        container.innerHTML = unitItems.map(function(v) {
+          const isLearned = appState.learnedIds.includes(v.id);
+          const sylHtml = v.syllables.map(function(s) {
+            return `<span class="syllable-chip">${s}</span>`;
+          }).join(`<span aria-hidden="true">·</span>`);
+          return `
+            <div class="card-wrapper">
+              <article class="vocab-card ${isLearned ? `learned` : ``}" id="vcard-${v.id}">
+                <div class="vocab-top">
+                  <div>
+                    <span class="tag">${v.tag}</span>
+                    <div class="vocab-word" style="margin-top:var(--space-xs);">${v.word}</div>
+                    <div class="vocab-meaning">${v.zh}</div>
+                  </div>
+                  <div class="vocab-art">${getVocabSvg(v.id)}</div>
+                </div>
+                <div class="syllable-row" data-syl-word="${v.id}" aria-label="音節拆解 ${v.phonetic}">
+                  ${sylHtml}
+                </div>
+                <p class="vocab-example">${v.example}</p>
+                <div class="vocab-actions">
+                  <button class="btn btn-primary" type="button" onclick="playWordAudio('${v.id}')">
+                    <i data-lucide="volume-2" aria-hidden="true"></i> 聽音節
+                  </button>
+                  <button class="btn ${isLearned ? `btn-positive` : `btn-soft`}" type="button" onclick="toggleLearned('${v.id}')">
+                    <i data-lucide="${isLearned ? `check` : `bookmark-check`}" aria-hidden="true"></i> ${isLearned ? `已學會` : `標記學會`}
+                  </button>
+                </div>
+              </article>
+            </div>
+          `;
+        }).join(``);
+      });
+    }
+
+    function renderListenPic() {
+      const qIdx = appState.lpIndex % LISTEN_PIC_QUESTIONS.length;
+      const q = LISTEN_PIC_QUESTIONS[qIdx];
+      const prog = document.getElementById(`lp-progress`);
+      if (prog) prog.textContent = `第 ${qIdx + 1} / ${LISTEN_PIC_QUESTIONS.length} 題`;
+
+      const hintEl = document.getElementById(`lp-hint`);
+      const targetItem = VOCAB_LIST.find(function(v) { return v.id === q.target; });
+      if (hintEl && targetItem) {
+        hintEl.textContent = `音節小提示：共 ${targetItem.syllables.length} 個音節；${targetItem.hint}。`;
+        hintEl.classList.remove(`show`);
+      }
+
+      const fb = document.getElementById(`lp-feedback`);
+      if (fb) fb.className = `feedback-banner`;
+
+      const optWrap = document.getElementById(`lp-options`);
+      if (!optWrap) return;
+      optWrap.innerHTML = q.choices.map(function(cid) {
+        const item = VOCAB_LIST.find(function(v) { return v.id === cid; });
+        if (!item) return ``;
+        return `
+          <button class="choice-btn" type="button" style="flex-direction:column; align-items:center; text-align:center; padding:var(--space-md);" onclick="answerListenPic('${item.id}', this)">
+            <div class="vocab-art">${getVocabSvg(item.id)}</div>
+            <strong style="font-size:1.15rem; color:var(--primary);">${item.word}</strong>
+            <span>${item.zh}</span>
+          </button>
+        `;
+      }).join(``);
+    }
+
+    function renderDragGame() {
+      const pool = document.getElementById(`drag-pool`);
+      const basketsWrap = document.getElementById(`baskets-grid`);
+      if (!pool || !basketsWrap) return;
+
+      const unassigned = DRAG_ITEMS.filter(function(item) {
+        return !appState.dragAssignments[item.id];
+      });
+
+      pool.innerHTML = unassigned.length > 0
+        ? unassigned.map(function(item) {
+            const active = appState.selectedDragToken === item.id;
+            return `<button class="drag-token ${active ? `active-pick` : ``}" type="button" draggable="true" ondragstart="onDragStart(event, '${item.id}')" onclick="pickDragToken('${item.id}')">${item.label}</button>`;
+          }).join(``)
+        : `<span style="color:var(--on-surface-variant); font-weight:600;">所有詞卡已放進籃子，請點擊「檢查分類結果」！</span>`;
+
+      basketsWrap.innerHTML = DRAG_BASKETS.map(function(b) {
+        const inside = DRAG_ITEMS.filter(function(item) {
+          return appState.dragAssignments[item.id] === b.id;
+        });
+        const tokensHtml = inside.map(function(item) {
+          const active = appState.selectedDragToken === item.id;
+          return `<button class="drag-token ${active ? `active-pick` : ``}" type="button" draggable="true" ondragstart="onDragStart(event, '${item.id}')" onclick="event.stopPropagation(); pickDragToken('${item.id}')">${item.label}</button>`;
+        }).join(``);
+        return `
+          <div class="basket-zone" ondragover="onDragOver(event)" ondragleave="onDragLeave(event)" ondrop="onDropBasket(event, '${b.id}')" onclick="dropPickedToBasket('${b.id}')" role="button" tabindex="0" aria-label="${b.title}">
+            <div class="basket-title"><i data-lucide="shopping-basket" aria-hidden="true"></i> ${b.title}</div>
+            <div style="font-size:0.85rem; color:var(--on-surface-variant);">${b.desc}</div>
+            <div class="basket-items">${tokensHtml}</div>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function renderSeqQuiz() {
+      const targetSeq = SEQ_SETS[appState.seqIndex % SEQ_SETS.length];
+      const slotsWrap = document.getElementById(`seq-slots`);
+      const poolWrap = document.getElementById(`seq-pool`);
+      if (!slotsWrap || !poolWrap) return;
+
+      slotsWrap.innerHTML = [0, 1, 2].map(function(slotIdx) {
+        const wordId = appState.seqSlots[slotIdx];
+        const item = VOCAB_LIST.find(function(v) { return v.id === wordId; });
+        return `
+          <div class="seq-slot">
+            <span class="tag">第 ${slotIdx + 1} 順位</span>
+            ${item
+              ? `<button class="drag-token" type="button" onclick="removeSeqSlot(${slotIdx})">${item.word}（${item.zh}） ×</button>`
+              : `<span style="color:var(--on-surface-variant); font-size:0.9rem;">點擊下方單字卡放入</span>`
+            }
+          </div>
+        `;
+      }).join(``);
+
+      const shuffled = targetSeq.slice().sort(function(a, b) { return a.localeCompare(b); });
+      poolWrap.innerHTML = shuffled.map(function(wid) {
+        const item = VOCAB_LIST.find(function(v) { return v.id === wid; });
+        const used = appState.seqSlots.includes(wid);
+        return `
+          <button class="btn ${used ? `btn-soft` : `btn-outline`}" type="button" ${used ? `disabled` : ``} onclick="assignSeqWord('${wid}')">
+            <i data-lucide="music" aria-hidden="true"></i> ${item.word}（${item.zh} / ${item.syllables.length}音節）
+          </button>
+        `;
+      }).join(``);
+    }
+
+    function renderScenarios() {
+      const wrap = document.getElementById(`scenario-list`);
+      if (!wrap) return;
+      wrap.innerHTML = SCENARIO_QUESTIONS.map(function(q) {
+        const picked = appState.scenarioAnswers[q.id];
+        const optsHtml = q.options.map(function(opt) {
+          let cls = `choice-btn`;
+          if (picked === opt.key) {
+            cls += (opt.key === q.answer) ? ` correct` : ` wrong`;
+          }
+          return `<button class="${cls}" type="button" onclick="answerScenario('${q.id}', '${opt.key}')">${opt.text}</button>`;
+        }).join(``);
+        let fbHtml = ``;
+        if (picked) {
+          const ok = picked === q.answer;
+          fbHtml = `<div class="feedback-banner show ${ok ? `ok` : `err`}">${ok ? q.explain : `再想想看喔！請組員一起回顧該單元的課文對話提示。`}</div>`;
+        }
+        return `
+          <div class="card" style="box-shadow:var(--shadow-sky);">
+            <strong>${q.prompt}</strong>
+            <div class="choice-grid">${optsHtml}</div>
+            ${fbHtml}
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function renderRubric() {
+      const wrap = document.getElementById(`rubric-grid`);
+      if (!wrap) return;
+      wrap.innerHTML = RUBRIC_CRITERIA.map(function(c) {
+        const val = appState.rubricStars[c.id] || 0;
+        const starsHtml = [1, 2, 3].map(function(n) {
+          return `<button class="star-btn ${val >= n ? `lit` : ``}" type="button" onclick="setRubricStar('${c.id}', ${n})" aria-label="${c.title} ${n} 顆星">${n} ★</button>`;
+        }).join(``);
+        return `
+          <div class="card">
+            <strong>${c.title}</strong>
+            <span style="font-size:0.9rem; color:var(--on-surface-variant);">${c.desc}</span>
+            <div class="star-row">${starsHtml}</div>
+          </div>
+        `;
+      }).join(``);
+      updateRubricSummary();
+    }
+
+    function renderVoTable() {
+      const tbody = document.getElementById(`vo-table-body`);
+      const badge = document.getElementById(`vo-count-badge`);
+      if (badge) badge.textContent = `已錄製標記：${appState.voTags.length} 筆 VO 標籤`;
+      if (!tbody) return;
+      tbody.innerHTML = appState.voTags.map(function(row, idx) {
+        return `
+          <tr>
+            <td><strong>${row.code}</strong></td>
+            <td><span class="tag">${row.keyword}</span></td>
+            <td><strong>${row.amis}</strong></td>
+            <td>${row.zh}</td>
+            <td><button class="btn btn-soft" type="button" onclick="playVoRow(${idx})"><i data-lucide="volume-2" aria-hidden="true"></i> 聽</button></td>
+          </tr>
+        `;
+      }).join(``);
+    }
+
+    /* ================= INTERACTIVE HANDLERS (Hoisted function declarations) ================= */
+    function toggleLearned(id) {
+      const idx = appState.learnedIds.indexOf(id);
+      if (idx >= 0) {
+        appState.learnedIds.splice(idx, 1);
+      } else {
+        appState.learnedIds.push(id);
+        playWordAudio(id);
+      }
+      renderVocabUnits();
+      refreshAllUI();
+      persistState();
+    }
+
+    function selectMissionChoice(unitNum, val, btn) {
+      appState.missionSelections[unitNum] = val;
+      const box = document.getElementById(`mission-u${unitNum}-choices`);
+      if (box) {
+        const allBtns = box.querySelectorAll(`.choice-btn`);
+        allBtns.forEach(function(b) { b.classList.remove(`selected`, `correct`, `wrong`); });
+      }
+      if (btn) btn.classList.add(`selected`);
+      persistState();
+    }
+
+    function toggleHint(unitNum) {
+      const el = document.getElementById(`mission-u${unitNum}-hint`);
+      if (el) el.classList.toggle(`show`);
+    }
+
+    function checkMission(unitNum) {
+      const chosen = appState.missionSelections[unitNum];
+      const fb = document.getElementById(`mission-u${unitNum}-feedback`);
+      if (!fb) return;
+
+      if (!chosen) {
+        fb.className = `feedback-banner show err`;
+        fb.textContent = `請先由小組討論後，點選一個選項再檢查答案喔！`;
+        return;
+      }
+
+      if (unitNum === 1) {
+        if (chosen === `B`) {
+          appState.missionDone[1] = true;
+          fb.className = `feedback-banner show ok`;
+          fb.textContent = `答對了！探望 vaki 時準備熱騰騰的 hemay（飯）最飽足，生病就請 ising（醫生）幫忙！單元一任務過關！`;
+        } else {
+          fb.className = `feedback-banner show err`;
+          fb.textContent = `再試試看！請點開「查看小提示」，確認飯（hemay）與醫生（ising）的拼法。`;
+        }
+      } else if (unitNum === 2) {
+        if (chosen === `B`) {
+          appState.missionDone[2] = true;
+          fb.className = `feedback-banner show ok`;
+          fb.textContent = `太棒了！竹編魚簍是 vuvu'，鰻魚是 tuda。你們已經掌握阿美族河川生態漁獵智慧，單元二過關！`;
+        } else {
+          fb.className = `feedback-banner show err`;
+          fb.textContent = `差一點點！可以點上方的「vuvu'」與「tuda」單字卡再複習一次喔！`;
+        }
+      } else if (unitNum === 3) {
+        appState.missionDone[3] = true;
+        fb.className = `feedback-banner show ok`;
+        fb.textContent = `好棒的小記者！你們組員造出的句子是：「Maulah kaku a ${chosen}.」現在大家一起念出來吧！單元三任務過關！`;
+        playPhrase(`Ma-u-lah ka-ku a ${chosen}`, null, null);
+      } else if (unitNum === 4) {
+        if (chosen === `A`) {
+          appState.missionDone[4] = true;
+          fb.className = `feedback-banner show ok`;
+          fb.textContent = `完全正確！nipa'ini 就是給予和珍貴的禮物！部落的溫暖就在互相分享（sapasasisi）之中！單元四過關！`;
+        } else {
+          fb.className = `feedback-banner show err`;
+          fb.textContent = `再回想課文喔！Kacaw 收到麻糬時說了「nipa'ini nu misu」喔！`;
+        }
+      }
+      refreshAllUI();
+      persistState();
+    }
+
+    function playListenPicAudio() {
+      const q = LISTEN_PIC_QUESTIONS[appState.lpIndex % LISTEN_PIC_QUESTIONS.length];
+      const item = VOCAB_LIST.find(function(v) { return v.id === q.target; });
+      const wave = document.getElementById(`lp-wave`);
+      if (!item) return;
+      if (wave) wave.classList.add(`active`);
+      playSyllableList(item.syllables, null, function() {
+        if (wave) wave.classList.remove(`active`);
+      });
+    }
+
+    function toggleListenPicHint() {
+      const el = document.getElementById(`lp-hint`);
+      if (el) el.classList.toggle(`show`);
+    }
+
+    function answerListenPic(choiceId, btn) {
+      const q = LISTEN_PIC_QUESTIONS[appState.lpIndex % LISTEN_PIC_QUESTIONS.length];
+      const fb = document.getElementById(`lp-feedback`);
+      const optWrap = document.getElementById(`lp-options`);
+      if (optWrap) {
+        optWrap.querySelectorAll(`.choice-btn`).forEach(function(b) {
+          b.classList.remove(`correct`, `wrong`);
+        });
+      }
+      if (choiceId === q.target) {
+        if (btn) btn.classList.add(`correct`);
+        if (!appState.lpSolved.includes(q.target)) {
+          appState.lpSolved.push(q.target);
+        }
+        const targetObj = VOCAB_LIST.find(function(v) { return v.id === q.target; });
+        const targetWord = targetObj ? targetObj.word : q.target;
+        if (fb) {
+          fb.className = `feedback-banner show ok`;
+          fb.textContent = `答對了！就是 ${targetWord}！請點「下一題」繼續挑戰！`;
+        }
+      } else {
+        if (btn) btn.classList.add(`wrong`);
+        if (fb) {
+          fb.className = `feedback-banner show err`;
+          fb.textContent = `還沒選對喔！可以再點「播放題目語音」或「音節小提示」試試看！`;
+        }
+      }
+      refreshAllUI();
+      persistState();
+    }
+
+    function nextListenPic() {
+      appState.lpIndex = (appState.lpIndex + 1) % LISTEN_PIC_QUESTIONS.length;
+      renderListenPic();
+      refreshIcons();
+      persistState();
+    }
+
+    /* Drag & Drop + Tap-to-assign */
+    function onDragStart(ev, itemId) {
+      if (ev.dataTransfer) {
+        ev.dataTransfer.setData(`text/plain`, itemId);
+      }
+      appState.selectedDragToken = itemId;
+    }
+
+    function onDragOver(ev) {
+      ev.preventDefault();
+      if (ev.currentTarget) ev.currentTarget.classList.add(`drag-over`);
+    }
+
+    function onDragLeave(ev) {
+      if (ev.currentTarget) ev.currentTarget.classList.remove(`drag-over`);
+    }
+
+    function onDropBasket(ev, basketId) {
+      ev.preventDefault();
+      if (ev.currentTarget) ev.currentTarget.classList.remove(`drag-over`);
+      const itemId = (ev.dataTransfer && ev.dataTransfer.getData(`text/plain`)) || appState.selectedDragToken;
+      if (!itemId) return;
+      appState.dragAssignments[itemId] = basketId;
+      appState.selectedDragToken = null;
+      renderDragGame();
+      refreshIcons();
+      persistState();
+    }
+
+    function pickDragToken(itemId) {
+      appState.selectedDragToken = (appState.selectedDragToken === itemId) ? null : itemId;
+      renderDragGame();
+      refreshIcons();
+    }
+
+    function dropPickedToBasket(basketId) {
+      if (!appState.selectedDragToken) return;
+      appState.dragAssignments[appState.selectedDragToken] = basketId;
+      appState.selectedDragToken = null;
+      renderDragGame();
+      refreshIcons();
+      persistState();
+    }
+
+    function toggleDragHint() {
+      const el = document.getElementById(`drag-hint`);
+      if (el) el.classList.toggle(`show`);
+    }
+
+    function checkDragGame() {
+      const fb = document.getElementById(`drag-feedback`);
+      const total = DRAG_ITEMS.length;
+      const placed = Object.keys(appState.dragAssignments).length;
+      if (placed < total) {
+        if (fb) {
+          fb.className = `feedback-banner show err`;
+          fb.textContent = `還有 ${total - placed} 張詞卡沒有放進籃子裡喔！`;
+        }
+        return;
+      }
+      let correctCount = 0;
+      DRAG_ITEMS.forEach(function(item) {
+        if (appState.dragAssignments[item.id] === item.basket) correctCount++;
+      });
+      if (correctCount === total) {
+        appState.dragSolved = true;
+        if (fb) {
+          fb.className = `feedback-banner show ok`;
+          fb.textContent = `太厲害了！8 張部落單字詞卡全部分類正確，獲得分類滿分！`;
+        }
+      } else {
+        if (fb) {
+          fb.className = `feedback-banner show err`;
+          fb.textContent = `目前答對 ${correctCount} / ${total} 張！把不確定的詞卡點選後換到正確的籃子再檢查一次！`;
+        }
+      }
+      refreshAllUI();
+      persistState();
+    }
+
+    function resetDragGame() {
+      appState.dragAssignments = {};
+      appState.selectedDragToken = null;
+      const fb = document.getElementById(`drag-feedback`);
+      if (fb) fb.className = `feedback-banner`;
+      renderDragGame();
+      refreshIcons();
+      persistState();
+    }
+
+    /* Listen & Sequence Quiz */
+    function initSeqQuiz(advance) {
+      if (advance) {
+        appState.seqIndex = (appState.seqIndex + 1) % SEQ_SETS.length;
+      }
+      appState.seqSlots = [null, null, null];
+      const fb = document.getElementById(`seq-feedback`);
+      if (fb) fb.className = `feedback-banner`;
+      renderSeqQuiz();
+      refreshIcons();
+      persistState();
+    }
+
+    function playSeqAudio() {
+      const targetSeq = SEQ_SETS[appState.seqIndex % SEQ_SETS.length];
+      const label = document.getElementById(`seq-playing-label`);
+      targetSeq.forEach(function(wid, idx) {
+        setTimeout(function() {
+          const item = VOCAB_LIST.find(function(v) { return v.id === wid; });
+          if (label && item) {
+            label.textContent = `正在播放第 ${idx + 1} 個單字（${item.syllables.length} 音節）…`;
+          }
+          if (item) playSyllableList(item.syllables, null, null);
+        }, idx * 1450);
+      });
+      setTimeout(function() {
+        if (label) label.textContent = `播放完畢！請排入 1 → 2 → 3 號位`;
+      }, targetSeq.length * 1450 + 200);
+    }
+
+    function assignSeqWord(wid) {
+      const emptyIdx = appState.seqSlots.indexOf(null);
+      if (emptyIdx === -1) return;
+      appState.seqSlots[emptyIdx] = wid;
+      renderSeqQuiz();
+      refreshIcons();
+      persistState();
+    }
+
+    function removeSeqSlot(slotIdx) {
+      appState.seqSlots[slotIdx] = null;
+      renderSeqQuiz();
+      refreshIcons();
+      persistState();
+    }
+
+    function clearSeqSlots() {
+      appState.seqSlots = [null, null, null];
+      const fb = document.getElementById(`seq-feedback`);
+      if (fb) fb.className = `feedback-banner`;
+      renderSeqQuiz();
+      refreshIcons();
+      persistState();
+    }
+
+    function checkSeqQuiz() {
+      const targetSeq = SEQ_SETS[appState.seqIndex % SEQ_SETS.length];
+      const fb = document.getElementById(`seq-feedback`);
+      if (appState.seqSlots.includes(null)) {
+        if (fb) {
+          fb.className = `feedback-banner show err`;
+          fb.textContent = `請先將 3 個單字卡全部放入順位框內再檢查！`;
+        }
+        return;
+      }
+      const allMatch = targetSeq.every(function(wid, i) {
+        return appState.seqSlots[i] === wid;
+      });
+      if (allMatch) {
+        appState.seqSolved = true;
+        if (fb) {
+          fb.className = `feedback-banner show ok`;
+          fb.textContent = `聽音辨識力滿分！正確音序為：${targetSeq.join(` → `)}！`;
+        }
+      } else {
+        if (fb) {
+          fb.className = `feedback-banner show err`;
+          fb.textContent = `順序不太一樣喔！提示：注意每個單字的音節長短（2音節 vs 3或4音節），再聽一次重新排看看！`;
+        }
+      }
+      refreshAllUI();
+      persistState();
+    }
+
+    /* Scenario Questions */
+    function answerScenario(qid, optKey) {
+      appState.scenarioAnswers[qid] = optKey;
+      renderScenarios();
+      refreshAllUI();
+      persistState();
+    }
+
+    /* Group Rubric */
+    function setRubricStar(cid, stars) {
+      appState.rubricStars[cid] = stars;
+      renderRubric();
+      refreshAllUI();
+      persistState();
+    }
+
+    function saveRubricReflection() {
+      const el = document.getElementById(`input-group-reflection`);
+      if (el) appState.reflection = el.value.trim();
+      persistState();
+    }
+
+    function updateRubricSummary() {
+      const totalStars = Object.values(appState.rubricStars).reduce(function(a, b) { return a + b; }, 0);
+      const sumEl = document.getElementById(`rubric-summary`);
+      if (!sumEl) return;
+      let comment = `繼續點選星等完成自評！`;
+      if (totalStars >= 10) comment = `表現超棒！你們是默契滿分的黃金部落小隊！`;
+      else if (totalStars >= 6) comment = `很不錯喔！大家合作得很順利，繼續加油！`;
+      sumEl.textContent = `目前小組自評總分：${totalStars} / 12 顆星 — ${comment}`;
+    }
+
+    /* Team Info & Broadcast VO */
+    function saveTeamInfo() {
+      const n = document.getElementById(`input-team-name`);
+      const m1 = document.getElementById(`input-member-1`);
+      const m2 = document.getElementById(`input-member-2`);
+      const m3 = document.getElementById(`input-member-3`);
+      if (n) appState.teamName = n.value.trim();
+      if (m1) appState.member1 = m1.value.trim();
+      if (m2) appState.member2 = m2.value.trim();
+      if (m3) appState.member3 = m3.value.trim();
+      refreshAllUI();
+      persistState();
+    }
+
+    function applyVoPreset() {
+      const sel = document.getElementById(`vo-preset-select`);
+      if (!sel) return;
+      const preset = VO_PRESETS[sel.value];
+      if (!preset) return;
+      const codeIn = document.getElementById(`vo-code-input`);
+      const kwIn = document.getElementById(`vo-keyword-input`);
+      const amisIn = document.getElementById(`vo-amis-input`);
+      const zhIn = document.getElementById(`vo-zh-input`);
+      if (codeIn) codeIn.value = preset.code;
+      if (kwIn) kwIn.value = preset.keyword;
+      if (amisIn) amisIn.value = preset.amis;
+      if (zhIn) zhIn.value = preset.zh;
+    }
+
+    function rehearseBroadcast() {
+      const amisIn = document.getElementById(`vo-amis-input`);
+      const zhIn = document.getElementById(`vo-zh-input`);
+      const wave = document.getElementById(`vo-wave`);
+      const badge = document.getElementById(`vo-timer-badge`);
+      const amisText = amisIn ? amisIn.value.trim() : ``;
+      const zhText = zhIn ? zhIn.value.trim() : ``;
+
+      if (wave) wave.classList.add(`active`);
+      const sylParts = amisText.replace(/[!?,.'"]/g, ` `).split(/\s+/).filter(Boolean).slice(0, 8);
+      playSyllableList(sylParts.length ? sylParts : [`ma`, `ra`, `tar`], null, function() {
+        speakMandarinMeaning(zhText);
+      });
+
+      if (timerHandle) clearInterval(timerHandle);
+      let sec = 10;
+      if (badge) badge.textContent = `全組跟讀倒數：${sec} 秒`;
+      timerHandle = setInterval(function() {
+        sec--;
+        if (sec > 0) {
+          if (badge) badge.textContent = `全組跟讀倒數：${sec} 秒`;
+        } else {
+          clearInterval(timerHandle);
+          timerHandle = null;
+          if (wave) wave.classList.remove(`active`);
+          if (badge) badge.textContent = `廣播試音演練完成！`;
+        }
+      }, 1000);
+    }
+
+    function addVoTag() {
+      const codeIn = document.getElementById(`vo-code-input`);
+      const kwIn = document.getElementById(`vo-keyword-input`);
+      const amisIn = document.getElementById(`vo-amis-input`);
+      const zhIn = document.getElementById(`vo-zh-input`);
+      const fb = document.getElementById(`vo-feedback`);
+
+      const code = codeIn ? codeIn.value.trim() : ``;
+      const keyword = kwIn ? kwIn.value.trim() : ``;
+      const amis = amisIn ? amisIn.value.trim() : ``;
+      const zh = zhIn ? zhIn.value.trim() : ``;
+
+      if (!code || !amis || !zh) {
+        if (fb) {
+          fb.className = `feedback-banner show err`;
+          fb.textContent = `請完整填寫 VO 編號、南勢阿美語台詞與中文說明後再加入！`;
+        }
+        return;
+      }
+      appState.voTags.push({ code: code, keyword: keyword || `niyaru'`, amis: amis, zh: zh });
+      renderVoTable();
+      refreshIcons();
+      refreshAllUI();
+      persistState();
+      if (fb) {
+        fb.className = `feedback-banner show ok`;
+        fb.textContent = `太棒了！已將 ${code} 部落語音標籤加入小隊資料庫，並解鎖最終學習證明！`;
+      }
+    }
+
+    function playVoRow(idx) {
+      const row = appState.voTags[idx];
+      if (!row) return;
+      const parts = row.amis.replace(/[!?,.'"]/g, ` `).split(/\s+/).filter(Boolean).slice(0, 8);
+      playSyllableList(parts.length ? parts : [`ni`, `ya`, `ru`], null, function() {
+        speakMandarinMeaning(row.zh);
+      });
+    }
+
+    /* ================= SCORE, PROGRESS & CERTIFICATE ================= */
+    function computeStats() {
+      const learned = appState.learnedIds.length;
+      const unitsDone = [1, 2, 3, 4].filter(function(u) { return !!appState.missionDone[u]; }).length;
+      const lpScore = appState.lpSolved.length * 10;
+      const dragScore = appState.dragSolved ? 20 : 0;
+      const seqScore = appState.seqSolved ? 20 : 0;
+      let scScore = 0;
+      SCENARIO_QUESTIONS.forEach(function(q) {
+        if (appState.scenarioAnswers[q.id] === q.answer) scScore += 10;
+      });
+      const quizTotal = lpScore + dragScore + seqScore + scScore;
+      const stars = Object.values(appState.rubricStars).reduce(function(a, b) { return a + b; }, 0);
+      const totalXp = learned * 5 + unitsDone * 15 + quizTotal + (appState.voTags.length > 1 ? 20 : 0);
+      const pct = Math.min(100, Math.round(((learned / 24) * 45) + ((unitsDone / 4) * 30) + ((quizTotal / 120) * 25)));
+      return { learned: learned, unitsDone: unitsDone, quizTotal: quizTotal, stars: stars, totalXp: totalXp, pct: pct };
+    }
+
+    function refreshAllUI() {
+      const stats = computeStats();
+
+      const sl = document.getElementById(`stat-learned`);
+      const su = document.getElementById(`stat-units`);
+      const ss = document.getElementById(`stat-score`);
+      const pf = document.getElementById(`total-progress-fill`);
+      const pb = document.getElementById(`total-progress-bar`);
+      if (sl) sl.textContent = stats.learned;
+      if (su) su.textContent = stats.unitsDone;
+      if (ss) ss.textContent = stats.totalXp;
+      if (pf) pf.style.width = `${stats.pct}%`;
+      if (pb) pb.setAttribute(`aria-valuenow`, String(stats.pct));
+
+      [1, 2, 3, 4].forEach(function(u) {
+        const unitWords = VOCAB_LIST.filter(function(v) { return v.unit === u; });
+        const count = unitWords.filter(function(v) { return appState.learnedIds.includes(v.id); }).length;
+        const badge = document.getElementById(`u${u}-progress-badge`);
+        if (badge) badge.textContent = `${count} / ${unitWords.length} 單字已讀`;
+
+        const mapBadge = document.getElementById(`map-badge-u${u}`);
+        if (mapBadge) {
+          if (appState.missionDone[u]) {
+            mapBadge.textContent = `已完成任務`;
+            mapBadge.classList.add(`done`);
+          } else {
+            const mins = u === 4 ? 10 : 15;
+            mapBadge.textContent = `未完成｜${mins} 分鐘`;
+            mapBadge.classList.remove(`done`);
+          }
+        }
+      });
+
+      const qBadge = document.getElementById(`quiz-score-badge`);
+      if (qBadge) qBadge.textContent = `測驗得分：${stats.quizTotal} 分`;
+
+      /* Certificate fields */
+      const cv = document.getElementById(`cert-vocab-count`);
+      const cu = document.getElementById(`cert-unit-count`);
+      const cq = document.getElementById(`cert-quiz-score`);
+      const cs = document.getElementById(`cert-star-count`);
+      const cr = document.getElementById(`cert-rank-badge`);
+      const stmt = document.getElementById(`cert-statement`);
+      const mTxt = document.getElementById(`cert-members-text`);
+      const voSum = document.getElementById(`cert-vo-summary`);
+
+      if (cv) cv.textContent = `${stats.learned} / 24`;
+      if (cu) cu.textContent = `${stats.unitsDone} / 4`;
+      if (cq) cq.textContent = `${stats.quizTotal} 分`;
+      if (cs) cs.textContent = `${stats.stars} / 12`;
+      if (voSum) voSum.textContent = `${appState.voTags.length} 筆 VO 標籤`;
+
+      let rank = `見習探險隊`;
+      if (stats.pct >= 80 && appState.voTags.length > 1) rank = `榮譽部落語音小達人`;
+      else if (stats.pct >= 45) rank = `勇敢河海探索隊`;
+      if (cr) cr.textContent = rank;
+
+      const teamDisplay = appState.teamName || `Niyaru' 共學小隊`;
+      if (stmt) {
+        stmt.innerHTML = `茲證明 <strong>${escapeHtml(teamDisplay)}</strong> 參與《Niyaru' 單字大冒險》80 分鐘南勢阿美語國小中年級合作學習課程，習得元音與聲母詞彙、氣候生態漁獵智慧及部落共享文化。`;
+      }
+      const members = [appState.member1, appState.member2, appState.member3].filter(Boolean);
+      if (mTxt) {
+        mTxt.textContent = members.length ? members.join(`、`) : `尚未填寫組員名單`;
+      }
+
+      refreshIcons();
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    /* ================= EXPORT & RESET ================= */
+    function downloadLearningRecord() {
+      const stats = computeStats();
+      const members = [appState.member1, appState.member2, appState.member3].filter(Boolean).join(`、`) || `未填寫`;
+      const lines = [
+        `=== Niyaru' 單字大冒險｜南勢阿美語學習證明紀錄 ===`,
+        `日期：2026 年 12 月 18 日`,
+        `小隊名稱：${appState.teamName || `Niyaru' 共學小隊`}`,
+        `組員名單：${members}`,
+        `學會單字數：${stats.learned} / 24 (${appState.learnedIds.join(`, `) || `無`})`,
+        `完成單元任務：${stats.unitsDone} / 4`,
+        `互動測驗總分：${stats.quizTotal} 分`,
+        `小組自評星等：${stats.stars} / 12 顆星`,
+        `小組學習心得：${appState.reflection || `尚未填寫`}`,
+        ``,
+        `--- 小組部落廣播 VO 語音標籤 ---`
+      ];
+      appState.voTags.forEach(function(v) {
+        lines.push(`${v.code} | [${v.keyword}] | ${v.amis} | ${v.zh}`);
+      });
+      const content = lines.join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `niyaru-learning-record.txt`
+        });
+      }
+      const dlFb = document.getElementById(`cert-download-feedback`);
+      if (dlFb) {
+        dlFb.className = `feedback-banner show ok`;
+        dlFb.textContent = `已匯出小隊學習證明紀錄「niyaru-learning-record.txt」（共 ${stats.learned} 個單字、${appState.voTags.length} 筆 VO 標籤）！`;
+      }
+    }
+
+    function resetAllProgress(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再點一次確認重置`;
+        setTimeout(function() {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i> 重置冒險進度`;
+            refreshIcons();
+          }
+        }, 4000);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i> 重置冒險進度`;
+      }
+      appState = {
+        teamName: ``,
+        member1: ``,
+        member2: ``,
+        member3: ``,
+        learnedIds: [],
+        missionSelections: {},
+        missionDone: {},
+        lpIndex: 0,
+        lpSolved: [],
+        dragAssignments: {},
+        dragSolved: false,
+        seqIndex: 0,
+        seqSlots: [null, null, null],
+        seqSolved: false,
+        scenarioAnswers: {},
+        rubricStars: { r1: 0, r2: 0, r3: 0, r4: 0 },
+        reflection: ``,
+        voTags: [
+          { code: `VO-001`, keyword: `vaki`, amis: `Vaw! U ratar a talacuwa kisu?`, zh: `早安，你要去哪裡？（系統示範 NPC）` }
+        ],
+        selectedDragToken: null
+      };
+      syncInputsFromState();
+      renderAll();
+      persistState();
+    }
+
+    /* ================= STATE PERSISTENCE (notebookAppApi) ================= */
+    async function persistState() {
+      const badge = document.getElementById(`save-status-badge`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+          if (badge) badge.textContent = `進度已自動保存`;
+        } catch (e) {
+          if (badge) badge.textContent = `本機暫存模式`;
+        }
+      }
+    }
+
+    function syncInputsFromState() {
+      const n = document.getElementById(`input-team-name`);
+      const m1 = document.getElementById(`input-member-1`);
+      const m2 = document.getElementById(`input-member-2`);
+      const m3 = document.getElementById(`input-member-3`);
+      const ref = document.getElementById(`input-group-reflection`);
+      if (n) n.value = appState.teamName || ``;
+      if (m1) m1.value = appState.member1 || ``;
+      if (m2) m2.value = appState.member2 || ``;
+      if (m3) m3.value = appState.member3 || ``;
+      if (ref) ref.value = appState.reflection || ``;
+    }
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function restoreMissionAndQuizStates() {
+      [1, 2, 3, 4].forEach(function(u) {
+        const chosen = appState.missionSelections[u];
+        const box = document.getElementById(`mission-u${u}-choices`);
+        if (box && chosen) {
+          const btns = box.querySelectorAll(`.choice-btn`);
+          btns.forEach(function(b) {
+            const onclickAttr = b.getAttribute(`onclick`) || ``;
+            if (onclickAttr.includes(`'${chosen}'`)) {
+              b.classList.add(`selected`);
+            }
+          });
+        }
+        const fb = document.getElementById(`mission-u${u}-feedback`);
+        if (fb && appState.missionDone[u]) {
+          fb.className = `feedback-banner show ok`;
+          fb.textContent = `本單元小組任務已完成過關！`;
+        }
+      });
+
+      const dragFb = document.getElementById(`drag-feedback`);
+      if (dragFb && appState.dragSolved) {
+        dragFb.className = `feedback-banner show ok`;
+        dragFb.textContent = `太厲害了！8 張部落單字詞卡全部分類正確，獲得分類滿分！`;
+      }
+
+      const seqFb = document.getElementById(`seq-feedback`);
+      if (seqFb && appState.seqSolved) {
+        seqFb.className = `feedback-banner show ok`;
+        seqFb.textContent = `聽音辨識力滿分！已完成聽音排序挑戰！`;
+      }
+    }
+
+    function renderAll() {
+      renderVocabUnits();
+      renderListenPic();
+      renderDragGame();
+      renderSeqQuiz();
+      renderScenarios();
+      renderRubric();
+      renderVoTable();
+      restoreMissionAndQuizStates();
+      refreshAllUI();
+    }
+
+    function setupScrollReveal() {
+      const targets = document.querySelectorAll(`.reveal`);
+      if (!(`IntersectionObserver` in window)) {
+        targets.forEach(function(el) { el.classList.add(`visible`); });
+        return;
+      }
+      const io = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`visible`);
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      targets.forEach(function(el) { io.observe(el); });
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi) {
+        if (window.notebookAppApi.clientType === `notebooklm-mobile`) {
+          document.body.classList.add(`mobile-client`);
+        }
+        if (typeof window.notebookAppApi.getAppState === `function`) {
+          try {
+            const saved = await window.notebookAppApi.getAppState();
+            if (saved && typeof saved === `object`) {
+              appState = Object.assign({}, appState, saved);
+            }
+          } catch (e) {
+            /* Start fresh */
+          }
+        }
+      }
+      syncInputsFromState();
+      renderAll();
+      setupScrollReveal();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, function() {
+      initApp();
+    });
+  </script>
+</body>
+</html>
